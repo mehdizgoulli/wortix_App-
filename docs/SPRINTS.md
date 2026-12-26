@@ -25,7 +25,7 @@ The app is useful from the end of Sprint 2. Start using it then.
 One branch and one pull request per story, in this order:
 
 - [x] 1. OPS: pnpm and Turborepo monorepo with `packages/contracts` and `packages/config`, Node pinned through pnpm, git history scanned with gitleaks
-- [ ] 2. OPS: basic CI with install, format, lint, typecheck, unit tests and gitleaks. `main` protected as soon as it is green: pull request required, 0 approvals, also for admins.
+- [x] 2. OPS: basic CI with install, format, lint, typecheck, unit tests and gitleaks. `main` protected as soon as it is green: pull request required, 0 approvals, also for admins.
 - [ ] 3. OPS: Postgres on port 5433 through Docker Compose, `.env.example`, startup fails with a clear message if a variable is missing
 - [ ] 4. BE: `apps/api`: NestJS app with health endpoints, Zod pipe, problem-details filter, structured logs, integration test with Testcontainers
 - [ ] 5. FE: `apps/web`: Next.js app with German layout, design tokens, light and dark mode
