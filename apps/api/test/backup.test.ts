@@ -7,6 +7,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { hashRecoveryCode } from '../src/auth/recovery-codes.js';
 import { DatabaseService } from '../src/core/database.service.js';
 import { startMigratedDatabase } from './prisma-cli.js';
+import { runInTerminal } from './pseudo-terminal.js';
 
 const backupDir = resolve(import.meta.dirname, '../../../infra/backup');
 
@@ -117,6 +118,19 @@ describe('backup and restore', () => {
     await runScript('restore.sh', [], 'yes\n');
 
     expect(await readdir(directory)).toContainEqual(expect.stringMatching(/^before-restore-/));
+  });
+
+  it('keeps the question on the screen of a real terminal', async () => {
+    await runScript('backup.sh');
+
+    const { screen } = await runInTerminal(
+      `"${join(backupDir, 'restore.sh')}"`,
+      [{ waitFor: 'continue: ', type: 'no\r' }],
+      { WORTIX_DB_CONTAINER: container.id, WORTIX_BACKUP_DIR: directory },
+    );
+
+    expect(screen).toContain('This replaces ALL data in the local database with:');
+    expect(screen).toContain('Type "yes" to continue: no\nCancelled. Nothing was changed.');
   });
 
   it.each(['', '\n', 'y\n', 'no\n'])('changes nothing after the answer %j', async (answer) => {

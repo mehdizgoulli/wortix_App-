@@ -6,6 +6,7 @@ import { hashPassword } from '../auth/password-hash.js';
 import { createRecoveryCodes, hashRecoveryCode } from '../auth/recovery-codes.js';
 import { createTotpSecret, encryptTotpSecret } from '../auth/totp-secret.js';
 import { choosePassword } from './choose-password.js';
+import { setupStep } from './setup-step.js';
 import { CancelledError, confirm, type Terminal } from './terminal.js';
 
 export interface CredentialOptions {
@@ -37,7 +38,7 @@ async function connectAuthenticator(terminal: Terminal, secret: Buffer): Promise
   terminal.print(`\n  ${inGroupsOfFour(toBase32(secret), ' ')}\n`);
   terminal.print('Name: Wortix. Type: time-based, 6 digits, 30 seconds.');
   for (;;) {
-    const code = await terminal.ask('Code from the app: ');
+    const code = await terminal.ask(setupStep(4, 'Code from the app: '));
     const step = findTotpStep(secret, code.replaceAll(' ', ''), new Date());
     if (step !== undefined) return step;
     terminal.print('Wrong code. Check the key and the clock of your phone.');
@@ -51,6 +52,6 @@ async function handOverRecoveryCodes(terminal: Terminal): Promise<string[]> {
   );
   for (const code of codes) terminal.print(`  ${code}`);
   terminal.print('\nWrite them down now. They are never shown again.');
-  if (await confirm(terminal, 'Did you save them?')) return codes;
+  if (await confirm(terminal, setupStep(5, 'Did you save them?'))) return codes;
   throw new CancelledError('Cancelled. Nothing was changed.');
 }

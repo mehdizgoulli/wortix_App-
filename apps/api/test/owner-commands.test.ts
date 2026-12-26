@@ -72,6 +72,18 @@ describe('owner commands', () => {
       expect(shown).not.toContain(PASSWORD);
     });
 
+    it('numbers the questions', async () => {
+      const { shown } = await createDefaultOwner();
+
+      expect(shown.match(/^Step .*$/gm)).toEqual([
+        'Step 1 of 5. Email: ',
+        'Step 2 of 5. New password (nothing is shown): ',
+        'Step 3 of 5. Same password again: ',
+        'Step 4 of 5. Code from the app: ',
+        'Step 5 of 5. Did you save them? Type "yes" to continue: ',
+      ]);
+    });
+
     it('refuses a second owner and names the reset command', async () => {
       await createDefaultOwner();
 
@@ -135,6 +147,7 @@ describe('owner commands', () => {
 
       await resetOwner(owners, terminal, options);
 
+      expect(terminal.shown.match(/^Step \d of 5/gm)).toHaveLength(5);
       const after = await findOwner();
       expect(after).toMatchObject({ id: before.id, email: EMAIL, sessions: [] });
       expect(await verifyPassword(NEW_PASSWORD, after.passwordHash)).toBe(true);
