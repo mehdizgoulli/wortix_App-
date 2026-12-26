@@ -27,6 +27,8 @@ A modular monolith. Web and API share one origin, so cookies stay strict and no 
 | `dashboard`            | Read-only statistics                         |
 | `ai`                   | The only place that talks to OpenAI          |
 
+`core` holds the database connection and the environment. Every module can use it.
+
 Modules use each other only through exported services, never through another module's tables.
 
 Inside a module:
@@ -45,7 +47,7 @@ writing/
 All ids are UUIDs, all times are `timestamptz` in UTC. Learner tables have `userId`.
 
 - `User`: email, passwordHash, totpSecretEncrypted, settings
-- `Session`: tokenHash, expiresAt, lastSeenAt, revokedAt
+- `Session`: tokenHash, createdAt, lastSeenAt. Logging out deletes the row, so it ends at once.
 - `LexiconEntry`: lemma, partOfSpeech, gender, plural, forms, level, source, status
 - `UserWord`: lexiconEntryId, topic, step, ownSentence
 - `Card`: type (`ARTIKEL`, `BEDEUTUNG`, `GRAMMATIK`), FSRS state, dueAt

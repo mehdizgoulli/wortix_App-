@@ -1,11 +1,9 @@
-import { z } from 'zod';
+import { emailSchema } from '@wortix/contracts';
 import type { isLeakedPassword } from '../auth/leaked-passwords.js';
 import type { OwnerRepository } from '../auth/owner.repository.js';
 import { hashPassword } from '../auth/password-hash.js';
 import { choosePassword } from './choose-password.js';
 import { CancelledError, type Terminal } from './terminal.js';
-
-const emailSchema = z.string().trim().toLowerCase().max(254).pipe(z.email());
 
 export async function createOwner(
   owners: OwnerRepository,
