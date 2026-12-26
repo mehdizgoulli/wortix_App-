@@ -7,6 +7,7 @@ const validEnv = {
   API_HOST: '0.0.0.0',
   API_PORT: '4000',
   DATABASE_URL: 'postgresql://app:pw@localhost:5433/wortix',
+  ENCRYPTION_KEY: Buffer.alloc(32).toString('base64'),
 };
 
 const messageOf = (run: () => unknown): string => {
@@ -40,6 +41,17 @@ describe('parseEnv', () => {
 
     expect(message).toContain('DATABASE_URL: invalid');
     expect(message).not.toContain('s3cret');
+  });
+});
+
+describe('ENCRYPTION_KEY', () => {
+  it.each([
+    ['a short key', Buffer.alloc(16).toString('base64')],
+    ['text that is not base64', '!'.repeat(44)],
+  ])('refuses %s', (_case, key) => {
+    expect(messageOf(() => parseEnv({ ...validEnv, ENCRYPTION_KEY: key }))).toContain(
+      'ENCRYPTION_KEY: invalid',
+    );
   });
 });
 

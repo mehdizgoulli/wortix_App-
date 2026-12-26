@@ -2,12 +2,17 @@ import { z } from 'zod';
 
 const postgresUrl = z.url({ protocol: /^postgres(ql)?$/ });
 
+const ENCRYPTION_KEY_BYTES = 32;
+
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']),
   APP_ORIGIN: z.url({ protocol: /^https?$/ }),
   API_HOST: z.string().default('127.0.0.1'),
   API_PORT: z.coerce.number().int().min(1).max(65535),
   DATABASE_URL: postgresUrl,
+  ENCRYPTION_KEY: z
+    .base64()
+    .refine((key) => Buffer.from(key, 'base64').length === ENCRYPTION_KEY_BYTES),
 });
 
 const migrationEnvSchema = z.object({ DATABASE_MIGRATION_URL: postgresUrl });

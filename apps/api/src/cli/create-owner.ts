@@ -1,22 +1,21 @@
 import { emailSchema } from '@wortix/contracts';
-import type { isLeakedPassword } from '../auth/leaked-passwords.js';
 import type { OwnerRepository } from '../auth/owner.repository.js';
-import { hashPassword } from '../auth/password-hash.js';
-import { choosePassword } from './choose-password.js';
+import { chooseCredentials, type CredentialOptions } from './choose-credentials.js';
 import { CancelledError, type Terminal } from './terminal.js';
 
 export async function createOwner(
   owners: OwnerRepository,
   terminal: Terminal,
-  isLeaked?: typeof isLeakedPassword,
+  options: CredentialOptions,
 ): Promise<void> {
-  if (await owners.exists()) {
-    throw new CancelledError('There is already an owner account. Nothing was changed.');
+  if (await owners.find()) {
+    throw new CancelledError(
+      'There is already an owner account. Nothing was changed.\nLost your phone or password? Use: pnpm owner:reset',
+    );
   }
 
   const email = await askEmail(terminal);
-  const password = await choosePassword(terminal, isLeaked);
-  await owners.create({ email, passwordHash: await hashPassword(password) });
+  await owners.create(email, await chooseCredentials(terminal, options));
   terminal.print('Your account is ready.');
 }
 
