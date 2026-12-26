@@ -61,14 +61,28 @@ Runs only on the owner's computer.
 
 ## Sprint 2: Wörter und Artikel
 
-- [ ] BE: lexicon import, repeatable without duplicates, with source credit
-- [ ] BE: FSRS review with separate cards for article and meaning
-- [ ] BE: `ai` module with schema validation, monthly budget and cost log
-- [ ] DID: first 1,000 frequent words with level, topic, simple German definition and example
-- [ ] FE: four learning steps, colours with text, full keyboard control (1/2/3 for der/die/das)
-- [ ] FE: speed round, word list with search, add own word
-- [ ] QA: tests for scheduling, unverified nouns, words with two genders
-- [ ] SEC: AI key only on the server, budget stop tested
+First version: about 100 words, 12 new words per day. Topics: daily life, appointments, bank, friends, work.
+
+One branch and one pull request per story, in this order. Stories 1 to 4 are approved. The others need a new go-ahead.
+
+- [ ] 1. BE: lexicon import from the dictionary data, repeatable without duplicates, with source credit
+- [ ] 2. DID: about 100 words with level, topic, simple German definition and example
+  - The owner approves a table of 20 finished words before the rest is written.
+  - Articles and plurals come only from the dictionary data.
+  - A separate reviewer agent, which has not seen how the texts were written, checks the German, the level, a second possible answer, and whether the definition fits. A word in doubt is removed.
+- [ ] 3. BE: FSRS review with separate cards for article and meaning, daily new words, reported words are not taught until they are checked
+- [ ] 4. FE: learning steps 1 to 3 and reviews
+  - Colours with text, full keyboard control (1/2/3 for der/die/das)
+  - The article question hides the plural until the answer. Then article, word and plural are shown together.
+  - Audio with the browser's German voice. Without one, the button is hidden.
+  - A button `Fehler melden` on each word
+- [ ] 5. BE: `ai` module with schema validation, monthly budget and cost log. SEC: AI key only on the server, budget stop tested
+- [ ] 6. BE and FE: learning step 4, an own sentence checked by AI
+- [ ] 7. BE and FE: word list with search, add own word, number of new words per day
+- [ ] 8. FE: speed round
+- [ ] 9. DID: more words, up to the first 1,000
+
+Each story brings its own tests. QA must cover scheduling, unverified nouns and words with two genders.
 
 **Done when:** 12 new words can be learned, they come back on the right day, and no noun appears without a verified article.
 

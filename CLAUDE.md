@@ -16,6 +16,7 @@ Read before working:
 
 1. **German only in the UI.** Labels, instructions, errors, hints and emails are in German, in simple words that fit the learner's level. No English, French or Arabic in the UI.
 2. **A noun never appears without its article and plural.** `der Tisch, -e`, never `Tisch`.
+   The only exception is the article question: it hides both, because the plural can be a hint. Right after the answer, article, word and plural are shown together.
 3. **AI never decides an article alone.** Gender and plural come from the lexicon table. If a noun is missing there, mark it `UNVERIFIED` and do not teach it.
 4. **Mark first, solve later.** In writing, the learner first sees where the mistakes are, tries to fix them, and only then sees solutions. The API must not send solutions early.
 5. **Mastery is earned.** Status changes only through exercise results, never through a checkbox.
