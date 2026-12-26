@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+
+/* `static` keeps tokens in the build before the first component uses them. */
+@theme static {
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+
+  --color-page: light-dark(#fafaf9, #161618);
+  --color-surface: light-dark(#ffffff, #212124);
+  --color-ink: light-dark(#1c1c1f, #f2f2f3);
+  --color-ink-muted: light-dark(#55555c, #b4b4bb);
+  --color-line: light-dark(#85858d, #7d7d86);
+  --color-accent: light-dark(#5b3fa8, #c0aef5);
+  --color-on-accent: light-dark(#ffffff, #1c1c1f);
+  /* Red means `die`, so errors are amber and always come with text. */
+  --color-error: light-dark(#8a4b00, #f5b95f);
+
+  /* Only for grammatical gender, and always next to the written article. */
+  --color-der: light-dark(#1d4ed8, #93b4ff);
+  --color-die: light-dark(#b91c1c, #ff9c9c);
+  --color-das: light-dark(#15703a, #7ad69b);
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

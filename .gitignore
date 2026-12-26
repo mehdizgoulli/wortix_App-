@@ -8,6 +8,7 @@
 # Dependencies and builds
 node_modules/
 .next/
+next-env.d.ts
 dist/
 apps/api/src/generated/
 .turbo/
