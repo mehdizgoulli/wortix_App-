@@ -52,9 +52,10 @@ All ids are UUIDs, all times are `timestamptz` in UTC. Learner tables have `user
 - `Session`: tokenHash, createdAt, lastSeenAt. Logging out deletes the row, so it ends at once.
 - `LexiconEntry`: lemma, partOfSpeech, gender, plurals, source, status. A verified noun without gender exists only in the plural (_die Leute_), one without plurals has none (_das Obst_). Unclear dictionary rows are `UNVERIFIED`.
 - `Word`: what the learner sees about a lexicon entry: definition, example with a gap, phrase, topic, level, other accepted nouns, female form. It comes from `apps/api/content/nouns.json`. The import stops if an article or plural there is not in the lexicon.
-- `UserWord`: lexiconEntryId, topic, step, ownSentence
-- `Card`: type (`ARTIKEL`, `BEDEUTUNG`, `GRAMMATIK`), FSRS state, dueAt
-- `ReviewLog`: cardId, rating, durationMs, reviewedAt (append-only)
+- `UserWord`: wordId, step (what is asked next), startedAt
+- `WordReport`: wordId, reportedAt. While the row exists, the word is not taught. `pnpm words:check` deletes it.
+- `Card`: wordId, type (`ARTIKEL`, `BEDEUTUNG`), FSRS state, dueAt (always midnight in Berlin)
+- `ReviewLog`: cardId, isCorrect, durationMs, reviewedAt (append-only, the app user has no right to change it)
 - `GrammarTopic`: slug, level, order, title, prerequisites, bookChapter
 - `TopicProgress`: topicId, status, statistics
 - `Exercise`: topicId, type, payload (JSONB), solution (JSONB), status, contentHash
@@ -67,6 +68,17 @@ All ids are UUIDs, all times are `timestamptz` in UTC. Learner tables have `user
 - `AiCall`: purpose, model, promptVersion, tokens, costMicros, status (no essay text)
 
 Indexes from day one: `Card(userId, dueAt)`, `Attempt(userId, answeredAt)`, `Mistake(userId, category, createdAt)`, unique `LexiconEntry(lemma, partOfSpeech, gender, plurals)`. Gender and plurals are part of that key because of words like _der See / die See_ and _die Bank, Bänke / die Bank, Banken_.
+
+## Learning a word
+
+```
+SEHEN → ARTIKEL → BEDEUTUNG → SATZ → FERTIG
+```
+
+- The API grades. A question never contains its own answer, and the article question also leaves out plural, example and phrase.
+- A step is repeated until the answer is right. Only the first answer to `ARTIKEL` and `BEDEUTUNG` creates a card and decides when it comes back.
+- Right is `Good` and wrong is `Again` for FSRS. After a mistake the card always comes back the next day.
+- 12 new words per day, 6 when 40 reviews are waiting, none from 80 on.
 
 ## Writing flow
 
