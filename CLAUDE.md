@@ -107,7 +107,7 @@ pnpm test:e2e
 - `main` is protected. Branches: `feat/s2-article-drill`, `fix/...`, `chore/...`.
 - Conventional Commits: `feat(words): add article drill`.
 - One pull request per story, under about 400 changed lines when possible.
-- CI must be green before merge. Squash merge. Required checks: `quality`, `unit-tests`, `secret-scan`. A new CI job must be added to the `main` ruleset on GitHub.
+- CI must be green before merge. Squash merge. Required checks: `quality`, `unit-tests`, `integration-tests`, `secret-scan`. A new CI job must be added to the `main` ruleset on GitHub.
 - The repository is public. Never commit real learner texts. Test data is invented.
 
 ## Skills

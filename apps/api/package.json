@@ -4,6 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "generate": "prisma generate",
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "nest start --watch",
+    "start": "node dist/main.js",
     "db:migrate": "prisma migrate deploy",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit",
@@ -11,10 +15,23 @@
     "test:integration": "vitest run --config vitest.integration.config.ts"
   },
   "dependencies": {
+    "@nestjs/common": "12.7.6",
+    "@nestjs/core": "12.7.6",
+    "@nestjs/platform-express": "12.7.6",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "@wortix/contracts": "workspace:*",
+    "nestjs-pino": "5.3.2",
+    "pino": "10.4.0",
+    "pino-http": "11.0.0",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@nestjs/cli": "12.1.0",
     "@testcontainers/postgresql": "12.2.3",
+    "@types/express": "^5.0.0",
     "@types/node": "catalog:",
     "@types/pg": "^8.15.0",
     "@wortix/config": "workspace:*",

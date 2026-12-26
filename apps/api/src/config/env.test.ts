@@ -4,6 +4,7 @@ import { parseEnv, parseMigrationEnv } from './env.js';
 const validEnv = {
   NODE_ENV: 'development',
   APP_ORIGIN: 'http://localhost:3000',
+  API_HOST: '0.0.0.0',
   API_PORT: '4000',
   DATABASE_URL: 'postgresql://app:pw@localhost:5433/wortix',
 };
@@ -39,6 +40,12 @@ describe('parseEnv', () => {
 
     expect(message).toContain('DATABASE_URL: invalid');
     expect(message).not.toContain('s3cret');
+  });
+});
+
+describe('API_HOST', () => {
+  it('stays on this computer unless it is set', () => {
+    expect(parseEnv({ ...validEnv, API_HOST: undefined }).API_HOST).toBe('127.0.0.1');
   });
 });
 
