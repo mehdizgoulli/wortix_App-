@@ -1,4 +1,4 @@
-import type { DatabaseService } from '../database/database.service.js';
+import type { DatabaseService } from '../core/database.service.js';
 
 export interface NewOwner {
   email: string;

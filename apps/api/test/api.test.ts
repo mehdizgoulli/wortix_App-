@@ -4,11 +4,14 @@ import { healthSchema, problemDetailsSchema } from '@wortix/contracts';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { ZodValidationPipe } from '../src/common/zod-validation.pipe.js';
+import { Public } from '../src/auth/http/public.decorator.js';
 import { createApp } from '../src/create-app.js';
 import { startDatabase } from './start-database.js';
+import { TEST_ORIGIN, testEnv } from './test-env.js';
 
 const probeSchema = z.strictObject({ name: z.string().max(20) });
 
+@Public('Only in this test.')
 @Controller('probe')
 class ProbeController {
   @Post()
@@ -30,16 +33,10 @@ describe('api', () => {
 
   beforeAll(async () => {
     database = await startDatabase();
-    app = await createApp(
-      {
-        NODE_ENV: 'test',
-        APP_ORIGIN: 'http://localhost:3000',
-        API_HOST: '127.0.0.1',
-        API_PORT: 4000,
-        DATABASE_URL: database.appUrl,
-      },
-      { controllers: [ProbeController], logStream: { write: (line) => void (logs += line) } },
-    );
+    app = await createApp(testEnv(database.appUrl), {
+      controllers: [ProbeController],
+      logStream: { write: (line) => void (logs += line) },
+    });
     await app.listen(0, '127.0.0.1');
     baseUrl = await app.getUrl();
   });
@@ -52,7 +49,7 @@ describe('api', () => {
   const post = (body: string) =>
     fetch(`${baseUrl}/api/v1/probe`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers: { 'content-type': 'application/json', origin: TEST_ORIGIN },
       body,
     });
 
@@ -108,6 +105,7 @@ describe('api', () => {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
+        origin: TEST_ORIGIN,
         cookie: 'session=cookie-secret',
         authorization: 'Bearer header-secret',
       },
@@ -122,16 +120,9 @@ describe('api', () => {
 
 describe('api without a database', () => {
   it('stays live but is not ready', async () => {
-    const app = await createApp(
-      {
-        NODE_ENV: 'test',
-        APP_ORIGIN: 'http://localhost:3000',
-        API_HOST: '127.0.0.1',
-        API_PORT: 4000,
-        DATABASE_URL: 'postgresql://wortix_app:db-secret@127.0.0.1:1/wortix',
-      },
-      { logStream: { write: () => undefined } },
-    );
+    const app = await createApp(testEnv('postgresql://wortix_app:db-secret@127.0.0.1:1/wortix'), {
+      logStream: { write: () => undefined },
+    });
     await app.listen(0, '127.0.0.1');
     const baseUrl = await app.getUrl();
 

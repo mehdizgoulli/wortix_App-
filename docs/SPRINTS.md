@@ -49,7 +49,7 @@ Runs only on the owner's computer.
 
 - [x] SEC: with the first migration, the app database user loses write access to `_prisma_migrations`
 - [x] BE: owner account created by a command that asks for the password. There is no sign-up endpoint.
-- [ ] BE: login with Argon2id, server-side sessions, logout, "log out everywhere"
+- [x] BE: login with Argon2id, server-side sessions, logout, "log out everywhere"
 - [ ] BE: TOTP second factor with recovery codes
 - [ ] SEC: rate limit and slow-down on login, same error for wrong email and wrong password, security headers, CSP
 - [ ] FE: login page and protected app shell

@@ -4,7 +4,7 @@ import { OwnerRepository } from '../src/auth/owner.repository.js';
 import { verifyPassword } from '../src/auth/password-hash.js';
 import { createOwner } from '../src/cli/create-owner.js';
 import { CancelledError } from '../src/cli/terminal.js';
-import { DatabaseService } from '../src/database/database.service.js';
+import { DatabaseService } from '../src/core/database.service.js';
 import { fakeTerminal } from './fake-terminal.js';
 import { startMigratedDatabase } from './prisma-cli.js';
 

@@ -1,6 +1,6 @@
 import { readEnvOrExit } from '../config/read-env-or-exit.js';
 import type { Env } from '../config/env.js';
-import { DatabaseService } from '../database/database.service.js';
+import { DatabaseService } from '../core/database.service.js';
 import { CancelledError, openTerminal, type Terminal } from './terminal.js';
 
 interface CommandContext {

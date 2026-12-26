@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ProblemError } from '../common/problem-error.js';
-import { DatabaseService } from '../database/database.service.js';
+import { DatabaseService } from '../core/database.service.js';
 
 @Injectable()
 export class HealthService {
