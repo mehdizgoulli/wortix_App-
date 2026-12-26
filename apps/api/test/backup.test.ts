@@ -133,7 +133,39 @@ describe('backup and restore', () => {
     expect(screen).toContain('Type "yes" to continue: no\nCancelled. Nothing was changed.');
   });
 
-  it.each(['', '\n', 'y\n', 'no\n'])('changes nothing after the answer %j', async (answer) => {
+  it.each(['YES\n', 'Yes\n', '\ny\n yes \n'])('restores after the answer %j', async (answer) => {
+    await runScript('backup.sh');
+
+    const result = await runScript('restore.sh', [], answer);
+
+    expect(result).toMatchObject({ exitCode: 0 });
+  });
+
+  it('asks again after an unclear answer', async () => {
+    await runScript('backup.sh');
+
+    const { output } = await runScript('restore.sh', [], 'y\nno\n');
+
+    expect(output.match(/Type "yes" to continue: /g)).toHaveLength(2);
+    expect(output).toContain('Please type "yes" or "no".');
+  });
+
+  it('cancels on Ctrl-C and leaves no copy of the data behind', async () => {
+    await runScript('backup.sh');
+    const before = await dump();
+
+    const { exitCode } = await runInTerminal(
+      `"${join(backupDir, 'restore.sh')}"`,
+      [{ waitFor: 'continue: ', type: '\x03' }],
+      { WORTIX_DB_CONTAINER: container.id, WORTIX_BACKUP_DIR: directory },
+    );
+
+    expect(exitCode).not.toBe(0);
+    expect(await dump()).toBe(before);
+    expect((await readdir(directory)).filter((name) => !name.endsWith('.dump'))).toEqual([]);
+  });
+
+  it.each(['', '\n', 'no\n', 'NO\n'])('changes nothing after the answer %j', async (answer) => {
     await runScript('backup.sh');
     const before = await dump();
 

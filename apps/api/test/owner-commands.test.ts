@@ -108,7 +108,7 @@ describe('owner commands', () => {
       expect((await findOwner()).email).toBe(EMAIL);
     });
 
-    it.each(['', 'y', 'no'])('cancels on "%s" when the leak check is offline', async (answer) => {
+    it.each(['no', ' NO '])('cancels on "%s" when the leak check is offline', async (answer) => {
       const terminal = fakeTerminal(EMAIL, PASSWORD, PASSWORD, answer);
 
       await expect(createOwner(owners, terminal, offline)).rejects.toThrow(CancelledError);
@@ -116,11 +116,16 @@ describe('owner commands', () => {
       expect(await database.user.count()).toBe(0);
     });
 
-    it('continues without the leak check only after a clear yes', async () => {
-      const terminal = fakeTerminal(EMAIL, PASSWORD, PASSWORD, 'yes', typeAppCode, 'yes');
+    it('accepts yes in any case and asks again after an unclear answer', async () => {
+      const confirmations = ['', 'y', 'YES'];
+      const terminal = fakeTerminal(
+        ...[EMAIL, PASSWORD, PASSWORD, ...confirmations],
+        ...[typeAppCode, 'Yes'],
+      );
 
       await createOwner(owners, terminal, offline);
 
+      expect(terminal.shown.match(/Please type "yes" or "no"\./g)).toHaveLength(2);
       expect(await database.user.count()).toBe(1);
     });
 

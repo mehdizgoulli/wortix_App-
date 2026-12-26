@@ -12,9 +12,15 @@ export class CancelledError extends Error {
   override name = 'CancelledError';
 }
 
-/** Only a clear "yes" counts, so Enter is always the safe answer. */
+/** Only a clear "yes" or "no" counts. Enter or a typing mistake asks again. */
 export async function confirm(terminal: Terminal, question: string): Promise<boolean> {
-  return (await terminal.ask(`${question} Type "yes" to continue: `)).trim() === 'yes';
+  for (;;) {
+    const answer = await terminal.ask(`${question} Type "yes" to continue: `);
+    const normalized = answer.trim().toLowerCase();
+    if (normalized === 'yes') return true;
+    if (normalized === 'no') return false;
+    terminal.print('Please type "yes" or "no".');
+  }
 }
 
 const silentOutput = () =>

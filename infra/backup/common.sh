@@ -10,6 +10,8 @@ container="${WORTIX_DB_CONTAINER:-$(docker compose -f "$compose_file" ps -q post
 unfinished=""
 sql=""
 trap 'rm -f "$unfinished" "$sql"' EXIT
+# In sh, Ctrl-C alone would skip the clean-up above and leave a copy of the data behind.
+trap 'exit 130' INT TERM
 
 fail() {
   echo "$1" >&2
