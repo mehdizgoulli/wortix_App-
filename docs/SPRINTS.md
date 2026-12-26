@@ -1,0 +1,122 @@
+# Sprints
+
+Each sprint ends with something that works, is tested and is deployed. Start a sprint with `/sprint <n>`. Do not start the next one while the current one has open criteria.
+
+Roles: **BE** backend, **FE** frontend, **QA** quality, **OPS** devops, **SEC** security, **DID** German content.
+
+| Sprint | Result | Status |
+|---|---|---|
+| 0 | Repo, tooling and CI work | todo |
+| 1 | Secure login, live on the server | todo |
+| 2 | Words and articles usable every day | todo |
+| 3 | Grammar A1 and A2 with exercises | todo |
+| 4 | Writing with correction | todo |
+| 5 | Daily plan and dashboard | todo |
+| 6 | Reading and listening | todo |
+| 7 | Grammar B1 and B2, speaking | todo |
+| 8 | C1 and C2, hardening | todo |
+
+The app is useful from the end of Sprint 2. Start using it then.
+
+---
+
+## Sprint 0: Foundation
+
+- [ ] OPS: pnpm and Turborepo monorepo with `apps/web`, `apps/api`, `packages/contracts`, `packages/config`
+- [ ] OPS: Postgres through Docker Compose, `.env.example`, startup fails with a clear message if a variable is missing
+- [ ] BE: NestJS app with health endpoints, Zod pipe, problem-details filter, structured logs
+- [ ] FE: Next.js app with German layout, design tokens, light and dark mode
+- [ ] QA: Vitest, Testcontainers and Playwright, with one real test each
+- [ ] OPS: CI with format, lint, typecheck, tests, build and secret scan
+- [ ] OPS: `main` protected, dependency updates automated
+
+**Done when:** a new clone runs with the commands in `CLAUDE.md`, and a pull request with a failing test cannot be merged.
+
+## Sprint 1: Login and first deploy
+
+- [ ] BE: owner account created by a command that asks for the password. There is no sign-up endpoint.
+- [ ] BE: login with Argon2id, server-side sessions, logout, "log out everywhere"
+- [ ] BE: TOTP second factor with recovery codes
+- [ ] SEC: rate limit and slow-down on login, same error for wrong email and wrong password, security headers, CSP
+- [ ] FE: login page and protected app shell
+- [ ] OPS: Docker images, Caddy with HTTPS, deploy after merge with manual approval, rollback
+- [ ] OPS: encrypted daily database backup, one restore tested
+- [ ] QA: tests for access without login, expired session, revoked session, CSRF
+
+**Done when:** the owner can log in on the live site, every other route returns 401 without a session, and a restore has worked.
+
+## Sprint 2: Wörter und Artikel
+
+- [ ] BE: lexicon import, repeatable without duplicates, with source credit
+- [ ] BE: FSRS review with separate cards for article and meaning
+- [ ] BE: `ai` module with schema validation, monthly budget and cost log
+- [ ] DID: first 1,000 frequent words with level, topic, simple German definition and example
+- [ ] FE: four learning steps, colours with text, full keyboard control (1/2/3 for der/die/das)
+- [ ] FE: speed round, word list with search, add own word
+- [ ] QA: tests for scheduling, unverified nouns, words with two genders
+- [ ] SEC: AI key only on the server, budget stop tested
+
+**Done when:** 12 new words can be learned, they come back on the right day, and no noun appears without a verified article.
+
+## Sprint 3: Grammatik A1 and A2
+
+- [ ] DID: topics from `.claude/skills/deutsch-didaktik/references/grammatik-lehrplan.md`, with explanation and examples in simple German
+- [ ] BE: exercise generation with the full check pipeline, stock per topic
+- [ ] BE: grading by code, mastery function, topic status
+- [ ] BE: error log fed by wrong answers
+- [ ] FE: grammar map, lesson page, exercise player for at least 5 types
+- [ ] FE: placement test
+- [ ] QA: 50 generated exercises reviewed by hand, error rate written down
+
+**Done when:** an A1 topic can go from `Neu` to `Sicher` only through exercises, and fewer than 2 in 50 checked exercises are wrong.
+
+## Sprint 4: Schreiben
+
+- [ ] BE: submission states, AI job with retry, text never lost
+- [ ] BE: marking with server-side positions, solutions hidden until the learner has tried
+- [ ] BE: review with rule, structure, ideas, phrases and scores
+- [ ] FE: editor with autosave, marked text, self-correction, review, comparison
+- [ ] BE: mistakes linked to grammar topics, exercises created from them
+- [ ] QA: fixed set of 20 texts with known mistakes to measure correction quality
+- [ ] SEC: prompt-injection tests in essay text
+
+**Done when:** a text goes through the whole flow, solutions are not in any response before the attempt, and the 20-text result is recorded.
+
+## Sprint 5: Heute and Übersicht
+
+- [ ] BE: daily plan from available time, due reviews and weak points
+- [ ] BE: dashboard queries, fast with one year of data
+- [ ] FE: `Heute` as start page, dashboard as described in `PRODUCT.md`
+- [ ] FE: Fehlerheft with practice button
+- [ ] QA: tests for day change and time zone (Europe/Berlin, summer time)
+
+**Done when:** opening the app shows what to do next in one click, and the dashboard loads in under 1 second with seeded data.
+
+## Sprint 6: Lesen and Hören
+
+- [ ] BE: texts built mostly from known words, with questions
+- [ ] BE: audio through text-to-speech, stored and reused
+- [ ] FE: reader with clickable words, player with speed control, dictation
+- [ ] SEC: audio files served only with login
+- [ ] QA: tests for dictation grading (umlauts, ß, punctuation, capital letters)
+
+**Done when:** a new word can go from a text into the review queue, and a dictation is graded fairly.
+
+## Sprint 7: B1, B2 and Sprechen
+
+- [ ] DID: B1 and B2 topics and writing themes, including formal letters and opinions
+- [ ] BE and FE: record, transcribe, give feedback
+- [ ] SEC: microphone allowed only on that page, recordings deleted after transcription
+- [ ] QA: check of B1 and B2 exercise quality, as in Sprint 3
+
+**Done when:** a two-minute spoken answer gets useful feedback, and recordings are gone afterwards.
+
+## Sprint 8: C1, C2 and hardening
+
+- [ ] DID: C1 and C2 topics
+- [ ] SEC: full review with the `security-check` skill against OWASP ASVS level 2
+- [ ] OPS: monitoring, alerts, second restore test, runbook
+- [ ] BE: export of all data as JSON
+- [ ] QA: accessibility check of all pages, performance check
+
+**Done when:** no high-risk finding is open, and the app can be restored on a new server by following the runbook.

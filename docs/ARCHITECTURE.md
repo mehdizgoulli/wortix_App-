@@ -1,0 +1,97 @@
+# Architecture
+
+## Overview
+
+```
+Browser ──HTTPS──> Caddy ──┬── /      ──> web (Next.js)
+                           └── /api/* ──> api (NestJS) ──> Postgres
+                                                      └──> OpenAI API
+```
+
+A modular monolith. Web and API share one origin, so cookies stay strict and no CORS is needed. Only Caddy is reachable from the internet.
+
+## API modules
+
+| Module | Responsibility |
+|---|---|
+| `auth` | Login, sessions, TOTP |
+| `lexicon` | Verified words: gender, plural, forms, level |
+| `vocabulary` | Learner's words, cards, daily new words |
+| `review` | FSRS scheduling, due queue |
+| `grammar` | Curriculum, topic status, mastery |
+| `exercises` | Generate, validate, serve and grade |
+| `writing` | Themes, submissions, marking, review |
+| `reading`, `listening` | Texts, questions, audio |
+| `mistakes` | Error log and practice from errors |
+| `planning` | Daily session |
+| `dashboard` | Read-only statistics |
+| `ai` | The only place that talks to OpenAI |
+
+Modules use each other only through exported services, never through another module's tables.
+
+Inside a module:
+
+```
+writing/
+  writing.module.ts
+  writing.controller.ts     HTTP only
+  writing.service.ts        use cases and transactions
+  writing.repository.ts     Prisma only
+  domain/                   pure functions and types, no framework
+```
+
+## Data model (starting point)
+
+All ids are UUIDs, all times are `timestamptz` in UTC. Learner tables have `userId`.
+
+- `User`: email, passwordHash, totpSecretEncrypted, settings
+- `Session`: tokenHash, expiresAt, lastSeenAt, revokedAt
+- `LexiconEntry`: lemma, partOfSpeech, gender, plural, forms, level, source, status
+- `UserWord`: lexiconEntryId, topic, step, ownSentence
+- `Card`: type (`ARTIKEL`, `BEDEUTUNG`, `GRAMMATIK`), FSRS state, dueAt
+- `ReviewLog`: cardId, rating, durationMs, reviewedAt (append-only)
+- `GrammarTopic`: slug, level, order, title, prerequisites, bookChapter
+- `TopicProgress`: topicId, status, statistics
+- `Exercise`: topicId, type, payload (JSONB), solution (JSONB), status, contentHash
+- `Attempt`: exerciseId, answer, isCorrect, answeredAt (append-only)
+- `WritingTask`: level, theme, instructions
+- `Submission`: taskId, state, originalText, revisedText, scores
+- `Mistake`: source, category, quote, correction, explanation, topicId
+- `StudyText`: level, body, audioKey, questions
+- `DailyPlan`: date, minutes, items
+- `AiCall`: purpose, model, promptVersion, tokens, costMicros, status (no essay text)
+
+Indexes from day one: `Card(userId, dueAt)`, `Attempt(userId, answeredAt)`, `Mistake(userId, category, createdAt)`, unique `LexiconEntry(lemma, partOfSpeech, gender)`. Gender is part of that key because of words like *der See / die See*.
+
+## Writing flow
+
+```
+DRAFT → SUBMITTED → MARKED → REVISED → REVIEWED
+             └→ FAILED (retry keeps the text)
+```
+
+- AI work runs as a job. The request returns `202`, and the web app polls the state.
+- While the state is `MARKED`, the response has only quote, position, category and hint. Solutions stay on the server. An integration test protects this.
+- Language models count characters badly. AI returns the exact `quote` and its `occurrence`. The server finds the position and drops marks whose quote is not in the text.
+
+## Exercise flow
+
+```
+AI creates → schema check → lexicon check → second AI call solves it without the answer → READY
+                     any failure → REJECTED
+```
+
+- Exercises are saved and reused. The app keeps a small stock per topic, so the learner never waits.
+- Choice, gap and word-order exercises are graded by code. AI grades only free text.
+
+## Mastery
+
+A pure domain function. `Sicher` = at least 85% correct in the last 20 attempts, on 3 or more different days. `Schwach` = below 60% in the last 10. All limits are constants in one file.
+
+## Lexicon data
+
+Seed nouns from the `german-nouns` dataset, compiled from Wiktionary (CC BY-SA 4.0). Credit it on the `Impressum/Quellen` page and in the repo, and keep the same licence for the derived data. CEFR level and topic do not come with it. AI may suggest them, marked as estimated.
+
+## Errors
+
+RFC 9457 problem details with a stable `code`. The web app maps each code to a German message. Internal details are never sent.
