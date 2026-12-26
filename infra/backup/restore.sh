@@ -33,9 +33,16 @@ echo 'DELETE FROM public."Session";' >> "$sql"
 
 echo "This replaces ALL data in the local database with:"
 echo "  $file"
-printf 'Type "yes" to continue: '
-read -r answer || answer=""
-[ "$answer" = "yes" ] || fail "Cancelled. Nothing was changed."
+while true; do
+  printf 'Type "yes" to continue: '
+  # No more input counts as "no". Otherwise this would ask forever.
+  read -r answer || answer="no"
+  case "$answer" in
+    [Yy][Ee][Ss]) break ;;
+    [Nn][Oo]) fail "Cancelled. Nothing was changed." ;;
+    *) echo 'Please type "yes" or "no".' ;;
+  esac
+done
 
 write_backup before-restore
 echo "The current data was saved first: $target"
