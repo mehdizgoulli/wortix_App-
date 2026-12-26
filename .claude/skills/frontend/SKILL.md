@@ -27,6 +27,7 @@ A feature does not import from another feature. Shared parts move to `components
 - All text sits in `src/messages/de.ts`, not inside components.
 - Use short sentences and simple words. Address the learner with *du*.
 - Set `<html lang="de">`. Format dates and numbers with `de-DE`.
+- Never show the browser's own form messages, because they use the browser's language. Every form field stops them in `onInvalid` and shows our text from `de.ts` below the field, linked with `aria-describedby` and `aria-invalid`. The first wrong field gets the focus. Use `components/ui/text-field.tsx`, and build other field types the same way.
 - Map API error codes to helpful German messages: what happened and what to do.
 
 ## Learning screens
