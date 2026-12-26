@@ -14,8 +14,13 @@ The grammar order from A1 to C2 is in [references/grammatik-lehrplan.md](referen
 - Standard German from Germany, current spelling.
 
 ## Words
-Every noun needs: article, plural, level, topic, simple German definition, example sentence.
+Every noun needs: article, plural, level, topic, simple German definition, example sentence, one common phrase.
 - Definition: at most 12 words, and it does not use the word itself.
+- The definition must not reveal the gender. No *er*, *sie*, *es*, *das* or *dieser* that stands for the word. A broader noun is fine: *ein Papier*, *diese Person*.
+- Phrase: a fixed combination that people really use, for example `einen Termin vereinbaren`.
+- Mark nouns that are rarely used in the plural with „meist Singular“.
+- For people, also give the female form: *der Nachbar / die Nachbarin*.
+- List other common nouns that fit the definition too. The app accepts them.
 - Example: natural, 5 to 12 words, from daily life.
 - Verbs: show Präsens (3rd person), Perfekt with *haben/sein*, and fixed preposition. `warten auf + Akk.`
 - Adjectives: with the opposite, if there is a natural one.

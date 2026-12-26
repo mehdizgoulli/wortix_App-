@@ -51,6 +51,7 @@ All ids are UUIDs, all times are `timestamptz` in UTC. Learner tables have `user
 - `LoginThrottle`: key, attempts, lastAttemptAt, blockedUntil
 - `Session`: tokenHash, createdAt, lastSeenAt. Logging out deletes the row, so it ends at once.
 - `LexiconEntry`: lemma, partOfSpeech, gender, plurals, source, status. A verified noun without gender exists only in the plural (_die Leute_), one without plurals has none (_das Obst_). Unclear dictionary rows are `UNVERIFIED`.
+- `Word`: what the learner sees about a lexicon entry: definition, example with a gap, phrase, topic, level, other accepted nouns, female form. It comes from `apps/api/content/nouns.json`. The import stops if an article or plural there is not in the lexicon.
 - `UserWord`: lexiconEntryId, topic, step, ownSentence
 - `Card`: type (`ARTIKEL`, `BEDEUTUNG`, `GRAMMATIK`), FSRS state, dueAt
 - `ReviewLog`: cardId, rating, durationMs, reviewedAt (append-only)
@@ -94,7 +95,7 @@ A pure domain function. `Sicher` = at least 85% correct in the last 20 attempts,
 
 ## Lexicon data
 
-Seed nouns from the `german-nouns` dataset, compiled from Wiktionary (CC BY-SA 4.0). It is credited on the `Quellen` page and in `NOTICE.md`, and the derived data keeps the same licence. `pnpm db:seed` downloads a fixed commit and checks its hash, so the file is not in the repo. CEFR level and topic do not come with it. AI may suggest them, marked as estimated.
+Seed nouns from the `german-nouns` dataset, compiled from Wiktionary (CC BY-SA 4.0). It is credited on the `Quellen` page and in `NOTICE.md`, and the derived data keeps the same licence. `pnpm db:seed` downloads a fixed commit and checks its hash, so the file is not in the repo. CEFR level and topic do not come with it. They are estimated.
 
 ## Errors
 

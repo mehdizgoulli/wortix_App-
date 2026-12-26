@@ -78,7 +78,54 @@ model LexiconEntry {
   plurals      String[]
   source       String
   status       LexiconStatus
+  words        Word[]        @relation("wordEntry")
+  femaleOf     Word[]        @relation("femaleEntry")
+  acceptedFor  Word[]        @relation("acceptedEntries")
 
   /// Plurals belong to the key: die Bank, Bänke and die Bank, Banken are two words.
   @@unique([lemma, partOfSpeech, gender, plurals])
+}
+
+enum Level {
+  A1
+  A2
+  B1
+  B2
+  C1
+  C2
+}
+
+enum Topic {
+  ALLTAG
+  TERMINE
+  BANK
+  FREUNDE
+  ARBEIT
+}
+
+/// What the learner sees about a word. Comes from `content/nouns.json`.
+/// Article and plural forms are only in the lexicon entries.
+model Word {
+  id              String         @id @default(uuid(7)) @db.Uuid
+  lexiconEntryId  String         @unique @db.Uuid
+  lexiconEntry    LexiconEntry   @relation("wordEntry", fields: [lexiconEntryId], references: [id], onDelete: Restrict)
+  /// The most usual plural of the entry. Empty if there is none.
+  plural          String?
+  isPluralRare    Boolean
+  femaleEntryId   String?        @db.Uuid
+  femaleEntry     LexiconEntry?  @relation("femaleEntry", fields: [femaleEntryId], references: [id], onDelete: Restrict)
+  /// Other nouns that also fit the definition.
+  acceptedEntries LexiconEntry[] @relation("acceptedEntries")
+  emoji           String
+  definition      String
+  /// With one gap: `Ich habe [einen~ein] Termin.` or `Ich habe [Zeit].`
+  example         String
+  phrase          String
+  topic           Topic
+  level           Level
+  /// Words of one group are easily mixed up, so they do not start on the same day.
+  confusableGroup String?
+  position        Int
+  /// False when the word was removed from the file. What was learned stays.
+  isActive        Boolean
 }

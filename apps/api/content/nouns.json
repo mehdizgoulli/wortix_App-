@@ -1,0 +1,1856 @@
+[
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Schlüssel",
+      "plural": "Schlüssel"
+    },
+    "emoji": "🔑",
+    "definition": "Damit öffnest und schließt du eine Tür.",
+    "example": "Ich finde meinen [Schlüssel] nicht.",
+    "phrase": "den Schlüssel verlieren",
+    "topic": "ALLTAG",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Termin",
+      "plural": "Termine"
+    },
+    "emoji": "📌",
+    "definition": "ein fester Tag und eine feste Uhrzeit, zum Beispiel beim Arzt",
+    "example": "Ich habe morgen um neun [einen~ein] Termin beim Arzt.",
+    "phrase": "einen Termin vereinbaren",
+    "topic": "TERMINE",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Konto",
+      "plural": "Konten"
+    },
+    "accepted": [
+      {
+        "article": "das",
+        "lemma": "Bankkonto",
+        "plural": "Bankkonten"
+      }
+    ],
+    "emoji": "🏦",
+    "definition": "Dort liegt dein Geld bei der Bank.",
+    "example": "Mein Gehalt kommt am Monatsende auf mein [Konto].",
+    "phrase": "ein Konto eröffnen",
+    "topic": "BANK",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Einladung",
+      "plural": "Einladungen"
+    },
+    "emoji": "💌",
+    "definition": "Jemand fragt dich, ob du zu seiner Feier kommst.",
+    "example": "Danke für [die~der/die/das] Einladung zu deinem Geburtstag!",
+    "phrase": "eine Einladung bekommen",
+    "topic": "FREUNDE",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Pause",
+      "plural": "Pausen"
+    },
+    "emoji": "⏸️",
+    "definition": "In dieser kurzen Zeit arbeitest du nicht.",
+    "example": "In [der~der/die/das] Pause trinken wir zusammen einen Kaffee.",
+    "phrase": "eine Pause machen",
+    "topic": "ARBEIT",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Frühstück",
+      "plural": "Frühstücke"
+    },
+    "isPluralRare": true,
+    "emoji": "🥐",
+    "definition": "Essen am Morgen, zum Beispiel Brot mit Marmelade",
+    "example": "Zum [Frühstück] trinke ich immer Kaffee.",
+    "phrase": "Frühstück machen",
+    "topic": "ALLTAG",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Kalender",
+      "plural": "Kalender"
+    },
+    "emoji": "📅",
+    "definition": "Dort stehen alle Tage, Wochen und Monate des Jahres.",
+    "example": "Ich schreibe deinen Geburtstag in [meinen~mein] Kalender.",
+    "phrase": "in den Kalender schauen",
+    "topic": "TERMINE",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Rechnung",
+      "plural": "Rechnungen"
+    },
+    "emoji": "🧾",
+    "definition": "Auf diesem Papier steht, wie viel du bezahlen musst.",
+    "example": "Ich muss [die~der/die/das] Rechnung bis Freitag bezahlen.",
+    "phrase": "eine Rechnung bezahlen",
+    "topic": "BANK",
+    "level": "A1",
+    "confusableGroup": "rechnung"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Geschenk",
+      "plural": "Geschenke"
+    },
+    "emoji": "🎁",
+    "definition": "Eine Person bekommt etwas Schönes von dir, zum Beispiel zum Geburtstag.",
+    "example": "Ich suche noch ein [Geschenk] für meine Freundin.",
+    "phrase": "ein Geschenk einpacken",
+    "topic": "FREUNDE",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Vertrag",
+      "plural": "Verträge"
+    },
+    "emoji": "📝",
+    "definition": "ein Papier mit Regeln, zum Beispiel für Arbeit oder Wohnung",
+    "example": "Ich habe gestern [den~der/die/das] Vertrag für die neue Stelle unterschrieben.",
+    "phrase": "einen Vertrag unterschreiben",
+    "topic": "ARBEIT",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Supermarkt",
+      "plural": "Supermärkte"
+    },
+    "accepted": [
+      {
+        "article": "der",
+        "lemma": "Laden",
+        "plural": "Läden"
+      },
+      {
+        "article": "das",
+        "lemma": "Geschäft",
+        "plural": "Geschäfte"
+      }
+    ],
+    "emoji": "🛒",
+    "definition": "Hier kaufst du Brot, Obst, Milch und viele andere Dinge.",
+    "example": "Nach der Arbeit gehe ich noch in [den~der/die/das] Supermarkt.",
+    "phrase": "im Supermarkt einkaufen",
+    "topic": "ALLTAG",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Woche",
+      "plural": "Wochen"
+    },
+    "emoji": "🗓️",
+    "definition": "sieben Tage, von Montag bis Sonntag",
+    "example": "Nächste [Woche] habe ich keine Zeit.",
+    "phrase": "einmal pro Woche",
+    "topic": "TERMINE",
+    "level": "A1",
+    "confusableGroup": "kalenderzeit"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Überweisung",
+      "plural": "Überweisungen"
+    },
+    "emoji": "💸",
+    "definition": "Du schickst Geld von deinem Konto auf ein anderes Konto.",
+    "example": "Die [Überweisung] dauert meistens einen Tag.",
+    "phrase": "eine Überweisung machen",
+    "topic": "BANK",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Nachricht",
+      "plural": "Nachrichten"
+    },
+    "accepted": [
+      {
+        "article": "die",
+        "lemma": "Mitteilung",
+        "plural": "Mitteilungen"
+      }
+    ],
+    "emoji": "💬",
+    "definition": "ein kurzer Text an eine Person, zum Beispiel per WhatsApp",
+    "example": "Ich schreibe dir später [eine~ein] Nachricht.",
+    "phrase": "eine Nachricht schicken",
+    "topic": "FREUNDE",
+    "level": "A1",
+    "confusableGroup": "post"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Feierabend",
+      "plural": "Feierabende"
+    },
+    "isPluralRare": true,
+    "emoji": "🌆",
+    "definition": "Die Arbeit ist für heute zu Ende.",
+    "example": "Um fünf Uhr habe ich [Feierabend].",
+    "phrase": "Feierabend haben",
+    "topic": "ARBEIT",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Nachbar",
+      "plural": "Nachbarn"
+    },
+    "female": {
+      "article": "die",
+      "lemma": "Nachbarin",
+      "plural": "Nachbarinnen"
+    },
+    "emoji": "🏘️",
+    "definition": "Diese Person wohnt in der Wohnung oder im Haus neben dir.",
+    "example": "Unser [Nachbar] hilft uns oft im Garten.",
+    "phrase": "nette Nachbarn haben",
+    "topic": "ALLTAG",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Verspätung",
+      "plural": "Verspätungen"
+    },
+    "emoji": "⏰",
+    "definition": "die Zeit, die ein Zug oder Bus zu spät kommt",
+    "example": "Der Zug hat heute zwanzig Minuten [Verspätung].",
+    "phrase": "Verspätung haben",
+    "topic": "TERMINE",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Unterschrift",
+      "plural": "Unterschriften"
+    },
+    "emoji": "✍️",
+    "definition": "dein Name, mit der Hand geschrieben, zum Beispiel auf einem Vertrag",
+    "example": "Hier fehlt noch Ihre [Unterschrift].",
+    "phrase": "um eine Unterschrift bitten",
+    "topic": "BANK",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Spaziergang",
+      "plural": "Spaziergänge"
+    },
+    "emoji": "🚶",
+    "definition": "Du gehst langsam zu Fuß, zum Beispiel im Park, nur zum Spaß.",
+    "example": "Machen wir am Sonntag [einen~ein] Spaziergang?",
+    "phrase": "einen Spaziergang machen",
+    "topic": "FREUNDE",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Büro",
+      "plural": "Büros"
+    },
+    "emoji": "🖥️",
+    "definition": "In diesem Raum in der Firma stehen Schreibtische und Computer.",
+    "example": "Ich bin heute bis vier Uhr im [Büro].",
+    "phrase": "im Büro arbeiten",
+    "topic": "ARBEIT",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Müll",
+      "plural": null
+    },
+    "accepted": [
+      {
+        "article": "der",
+        "lemma": "Abfall",
+        "plural": "Abfälle"
+      }
+    ],
+    "emoji": "🗑️",
+    "definition": "Dinge, die man nicht mehr braucht und wegwirft",
+    "example": "Kannst du bitte [den~der/die/das] Müll nach unten bringen?",
+    "phrase": "den Müll trennen",
+    "topic": "ALLTAG",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Uhrzeit",
+      "plural": "Uhrzeiten"
+    },
+    "accepted": [
+      {
+        "article": "die",
+        "lemma": "Zeit",
+        "plural": "Zeiten"
+      }
+    ],
+    "emoji": "🕢",
+    "definition": "Stunde und Minute, zum Beispiel halb acht",
+    "example": "Welche [Uhrzeit] passt dir am besten?",
+    "phrase": "nach der Uhrzeit fragen",
+    "topic": "TERMINE",
+    "level": "A1",
+    "confusableGroup": "uhr"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Geldautomat",
+      "plural": "Geldautomaten"
+    },
+    "accepted": [
+      {
+        "article": "der",
+        "lemma": "Bankautomat",
+        "plural": "Bankautomaten"
+      }
+    ],
+    "emoji": "🏧",
+    "definition": "Diese Maschine gibt dir Scheine, wenn du deine Karte benutzt.",
+    "example": "Gibt es hier in der Nähe [einen~ein] Geldautomaten?",
+    "phrase": "zum Geldautomaten gehen",
+    "topic": "BANK",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Freund",
+      "plural": "Freunde"
+    },
+    "female": {
+      "article": "die",
+      "lemma": "Freundin",
+      "plural": "Freundinnen"
+    },
+    "accepted": [
+      {
+        "article": "der",
+        "lemma": "Kumpel",
+        "plural": "Kumpel"
+      }
+    ],
+    "emoji": "🧑‍🤝‍🧑",
+    "definition": "Diese Person magst du sehr und triffst du oft.",
+    "example": "Ich treffe heute [meinen~mein] Freund Paul.",
+    "phrase": "einen guten Freund haben",
+    "topic": "FREUNDE",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Kollege",
+      "plural": "Kollegen"
+    },
+    "female": {
+      "article": "die",
+      "lemma": "Kollegin",
+      "plural": "Kolleginnen"
+    },
+    "accepted": [
+      {
+        "article": "der",
+        "lemma": "Mitarbeiter",
+        "plural": "Mitarbeiter"
+      }
+    ],
+    "emoji": "🧑‍💼",
+    "definition": "Diese Person arbeitet mit dir in derselben Firma.",
+    "example": "Mein [Kollege] ist heute krank.",
+    "phrase": "einen Kollegen fragen",
+    "topic": "ARBEIT",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Küche",
+      "plural": "Küchen"
+    },
+    "emoji": "🍳",
+    "definition": "In diesem Raum machst du das Essen.",
+    "example": "Wir essen meistens in [der~der/die/das] Küche.",
+    "phrase": "die Küche putzen",
+    "topic": "ALLTAG",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Arzt",
+      "plural": "Ärzte"
+    },
+    "female": {
+      "article": "die",
+      "lemma": "Ärztin",
+      "plural": "Ärztinnen"
+    },
+    "accepted": [
+      {
+        "article": "der",
+        "lemma": "Doktor",
+        "plural": "Doktoren"
+      }
+    ],
+    "emoji": "🩺",
+    "definition": "Zu dieser Person gehst du, wenn du krank bist.",
+    "example": "Der [Arzt] hat heute keine Zeit für mich.",
+    "phrase": "zum Arzt gehen",
+    "topic": "TERMINE",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Geld",
+      "plural": "Gelder"
+    },
+    "isPluralRare": true,
+    "accepted": [
+      {
+        "article": "das",
+        "lemma": "Bargeld",
+        "plural": null
+      }
+    ],
+    "emoji": "💰",
+    "definition": "Münzen und Scheine, mit denen du bezahlst",
+    "example": "Er verdient in der neuen Firma mehr [Geld].",
+    "phrase": "Geld sparen",
+    "topic": "BANK",
+    "level": "A1",
+    "confusableGroup": "geld"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Familie",
+      "plural": "Familien"
+    },
+    "emoji": "👨‍👩‍👧",
+    "definition": "Eltern, Kinder, Großeltern und Geschwister",
+    "example": "[Meine~mein] Familie wohnt in einer anderen Stadt.",
+    "phrase": "die Familie besuchen",
+    "topic": "FREUNDE",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Besprechung",
+      "plural": "Besprechungen"
+    },
+    "accepted": [
+      {
+        "article": "das",
+        "lemma": "Meeting",
+        "plural": "Meetings"
+      },
+      {
+        "article": "die",
+        "lemma": "Sitzung",
+        "plural": "Sitzungen"
+      },
+      {
+        "article": "das",
+        "lemma": "Treffen",
+        "plural": "Treffen"
+      }
+    ],
+    "emoji": "📋",
+    "definition": "Das Team trifft sich im Büro und redet über ein Thema.",
+    "example": "[Die~der/die/das] Besprechung beginnt um zehn Uhr.",
+    "phrase": "eine Besprechung haben",
+    "topic": "ARBEIT",
+    "level": "A2",
+    "confusableGroup": "treffen"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Wohnung",
+      "plural": "Wohnungen"
+    },
+    "accepted": [
+      {
+        "article": "das",
+        "lemma": "Apartment",
+        "plural": "Apartments"
+      }
+    ],
+    "emoji": "🛋️",
+    "definition": "mehrere Zimmer in einem Haus, in denen du lebst",
+    "example": "Ich suche [eine~ein] Wohnung mit Balkon.",
+    "phrase": "eine Wohnung mieten",
+    "topic": "ALLTAG",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Praxis",
+      "plural": "Praxen"
+    },
+    "accepted": [
+      {
+        "article": "die",
+        "lemma": "Arztpraxis",
+        "plural": "Arztpraxen"
+      },
+      {
+        "article": "das",
+        "lemma": "Krankenhaus",
+        "plural": "Krankenhäuser"
+      },
+      {
+        "article": "die",
+        "lemma": "Klinik",
+        "plural": "Kliniken"
+      }
+    ],
+    "emoji": "🩺",
+    "definition": "Dort arbeitet ein Arzt und hilft kranken Menschen.",
+    "example": "[Die~der/die/das] Praxis ist am Mittwoch geschlossen.",
+    "phrase": "in der Praxis anrufen",
+    "topic": "TERMINE",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Bank",
+      "plural": "Banken"
+    },
+    "accepted": [
+      {
+        "article": "die",
+        "lemma": "Sparkasse",
+        "plural": "Sparkassen"
+      }
+    ],
+    "emoji": "🏛️",
+    "definition": "Dort hast du dein Konto.",
+    "example": "[Die~der/die/das] Bank öffnet um neun Uhr.",
+    "phrase": "zur Bank gehen",
+    "topic": "BANK",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Party",
+      "plural": "Partys"
+    },
+    "accepted": [
+      {
+        "article": "die",
+        "lemma": "Feier",
+        "plural": "Feiern"
+      },
+      {
+        "article": "das",
+        "lemma": "Fest",
+        "plural": "Feste"
+      }
+    ],
+    "emoji": "🎉",
+    "definition": "Viele Leute tanzen, essen und feiern zusammen.",
+    "example": "Kommst du am Samstag zu [meiner~mein] Party?",
+    "phrase": "eine Party machen",
+    "topic": "FREUNDE",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Arbeit",
+      "plural": "Arbeiten"
+    },
+    "isPluralRare": true,
+    "accepted": [
+      {
+        "article": "der",
+        "lemma": "Job",
+        "plural": "Jobs"
+      },
+      {
+        "article": "der",
+        "lemma": "Beruf",
+        "plural": "Berufe"
+      },
+      {
+        "article": "die",
+        "lemma": "Stelle",
+        "plural": "Stellen"
+      }
+    ],
+    "emoji": "👷",
+    "definition": "Dafür bekommst du jeden Monat Geld.",
+    "example": "Ich fahre jeden Morgen mit dem Bus zur [Arbeit].",
+    "phrase": "zur Arbeit gehen",
+    "topic": "ARBEIT",
+    "level": "A1",
+    "confusableGroup": "arbeit"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Bett",
+      "plural": "Betten"
+    },
+    "emoji": "🛏️",
+    "definition": "Darin liegst du in der Nacht und schläfst.",
+    "example": "Am Sonntag bleibe ich lange im [Bett].",
+    "phrase": "ins Bett gehen",
+    "topic": "ALLTAG",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Stunde",
+      "plural": "Stunden"
+    },
+    "emoji": "⏱️",
+    "definition": "genau sechzig Minuten",
+    "example": "Der Film dauert [eine~ein] Stunde.",
+    "phrase": "eine Stunde warten",
+    "topic": "TERMINE",
+    "level": "A1",
+    "confusableGroup": "zeit"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Karte",
+      "plural": "Karten"
+    },
+    "accepted": [
+      {
+        "article": "die",
+        "lemma": "Kreditkarte",
+        "plural": "Kreditkarten"
+      },
+      {
+        "article": "die",
+        "lemma": "Bankkarte",
+        "plural": "Bankkarten"
+      }
+    ],
+    "emoji": "💳",
+    "definition": "Damit bezahlst du ohne Bargeld.",
+    "example": "Ich habe [meine~mein] Karte zu Hause vergessen.",
+    "phrase": "mit Karte bezahlen",
+    "topic": "BANK",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Musik",
+      "plural": "Musiken"
+    },
+    "isPluralRare": true,
+    "emoji": "🎵",
+    "definition": "Lieder und Töne, zum Beispiel aus dem Radio",
+    "example": "Beim Kochen höre ich gern [Musik].",
+    "phrase": "Musik hören",
+    "topic": "FREUNDE",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Firma",
+      "plural": "Firmen"
+    },
+    "accepted": [
+      {
+        "article": "das",
+        "lemma": "Unternehmen",
+        "plural": "Unternehmen"
+      },
+      {
+        "article": "der",
+        "lemma": "Betrieb",
+        "plural": "Betriebe"
+      }
+    ],
+    "emoji": "🏢",
+    "definition": "Dort hast du eine Stelle, einen Chef und Kollegen.",
+    "example": "[Die~der/die/das] Firma hat zweihundert Mitarbeiter.",
+    "phrase": "eine Firma gründen",
+    "topic": "ARBEIT",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Tisch",
+      "plural": "Tische"
+    },
+    "accepted": [
+      {
+        "article": "der",
+        "lemma": "Esstisch",
+        "plural": "Esstische"
+      }
+    ],
+    "emoji": "🍽️",
+    "definition": "Daran sitzt ihr zusammen, wenn ihr esst.",
+    "example": "Das Essen steht schon auf [dem~der/die/das] Tisch.",
+    "phrase": "den Tisch decken",
+    "topic": "ALLTAG",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Minute",
+      "plural": "Minuten"
+    },
+    "emoji": "⏲️",
+    "definition": "genau sechzig Sekunden",
+    "example": "Ich bin in fünf [Minuten] da.",
+    "phrase": "in einer Minute",
+    "topic": "TERMINE",
+    "level": "A1",
+    "confusableGroup": "zeit"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Bargeld",
+      "plural": null
+    },
+    "accepted": [
+      {
+        "article": "das",
+        "lemma": "Geld",
+        "plural": "Gelder"
+      }
+    ],
+    "emoji": "💵",
+    "definition": "Scheine und Münzen, zum Beispiel im Portemonnaie",
+    "example": "Hier können Sie nur mit [Bargeld] bezahlen.",
+    "phrase": "Bargeld abheben",
+    "topic": "BANK",
+    "level": "A2",
+    "confusableGroup": "geld"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Film",
+      "plural": "Filme"
+    },
+    "emoji": "🎬",
+    "definition": "So etwas siehst du im Kino oder im Fernsehen.",
+    "example": "Wir sehen heute Abend [einen~ein] Film.",
+    "phrase": "einen Film sehen",
+    "topic": "FREUNDE",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Chef",
+      "plural": "Chefs"
+    },
+    "female": {
+      "article": "die",
+      "lemma": "Chefin",
+      "plural": "Chefinnen"
+    },
+    "accepted": [
+      {
+        "article": "der",
+        "lemma": "Boss",
+        "plural": "Bosse"
+      },
+      {
+        "article": "der",
+        "lemma": "Leiter",
+        "plural": "Leiter"
+      },
+      {
+        "article": "der",
+        "lemma": "Teamleiter",
+        "plural": "Teamleiter"
+      }
+    ],
+    "emoji": "👔",
+    "definition": "Diese Person leitet das Team und verteilt die Aufgaben.",
+    "example": "Ich spreche morgen mit [meinem~mein] Chef.",
+    "phrase": "den Chef fragen",
+    "topic": "ARBEIT",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Fenster",
+      "plural": "Fenster"
+    },
+    "emoji": "🪟",
+    "definition": "Dort kommen Licht und frische Luft in das Zimmer.",
+    "example": "Kannst du bitte das [Fenster] zumachen?",
+    "phrase": "das Fenster öffnen",
+    "topic": "ALLTAG",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Monat",
+      "plural": "Monate"
+    },
+    "emoji": "📆",
+    "definition": "ungefähr vier Wochen, zum Beispiel Januar oder Mai",
+    "example": "Im nächsten [Monat] beginnt mein Deutschkurs.",
+    "phrase": "einmal im Monat",
+    "topic": "TERMINE",
+    "level": "A1",
+    "confusableGroup": "kalenderzeit"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Preis",
+      "plural": "Preise"
+    },
+    "emoji": "🏷️",
+    "definition": "So viel kostet etwas.",
+    "example": "Der [Preis] ist mir zu hoch.",
+    "phrase": "die Preise vergleichen",
+    "topic": "BANK",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Kino",
+      "plural": "Kinos"
+    },
+    "emoji": "🍿",
+    "definition": "Dort siehst du Filme auf einer großen Leinwand.",
+    "example": "Gehen wir am Freitag ins [Kino]?",
+    "phrase": "ins Kino gehen",
+    "topic": "FREUNDE",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Beruf",
+      "plural": "Berufe"
+    },
+    "accepted": [
+      {
+        "article": "der",
+        "lemma": "Job",
+        "plural": "Jobs"
+      }
+    ],
+    "emoji": "🧑‍🔧",
+    "definition": "zum Beispiel Arzt, Lehrer oder Koch",
+    "example": "Was sind Sie von [Beruf]?",
+    "phrase": "einen Beruf lernen",
+    "topic": "ARBEIT",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Tasche",
+      "plural": "Taschen"
+    },
+    "accepted": [
+      {
+        "article": "die",
+        "lemma": "Handtasche",
+        "plural": "Handtaschen"
+      }
+    ],
+    "emoji": "👜",
+    "definition": "Darin trägst du Handy, Geld und Schlüssel.",
+    "example": "Mein Handy ist in [meiner~mein] Tasche.",
+    "phrase": "die Tasche packen",
+    "topic": "ALLTAG",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Geburtstag",
+      "plural": "Geburtstage"
+    },
+    "emoji": "🎂",
+    "definition": "Einmal im Jahr wirst du älter und bekommst Geschenke.",
+    "example": "Meine Schwester hat im Mai [Geburtstag].",
+    "phrase": "Geburtstag feiern",
+    "topic": "TERMINE",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Miete",
+      "plural": "Mieten"
+    },
+    "emoji": "🏠",
+    "definition": "So viel bezahlst du jeden Monat für deine Wohnung.",
+    "example": "[Die~der/die/das] Miete ist in dieser Stadt sehr hoch.",
+    "phrase": "die Miete bezahlen",
+    "topic": "BANK",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Restaurant",
+      "plural": "Restaurants"
+    },
+    "accepted": [
+      {
+        "article": "die",
+        "lemma": "Gaststätte",
+        "plural": "Gaststätten"
+      },
+      {
+        "article": "das",
+        "lemma": "Lokal",
+        "plural": "Lokale"
+      }
+    ],
+    "emoji": "🧑‍🍳",
+    "definition": "Dort bringt dir ein Kellner warmes Essen, und am Ende bezahlst du.",
+    "example": "Das [Restaurant] ist heute leider voll.",
+    "phrase": "im Restaurant essen",
+    "topic": "FREUNDE",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Computer",
+      "plural": "Computer"
+    },
+    "accepted": [
+      {
+        "article": "der",
+        "lemma": "Laptop",
+        "plural": "Laptops"
+      },
+      {
+        "article": "der",
+        "lemma": "Rechner",
+        "plural": "Rechner"
+      }
+    ],
+    "emoji": "💻",
+    "definition": "Damit schreibst du im Büro E-Mails und Texte.",
+    "example": "[Der~der/die/das] Computer ist heute sehr langsam.",
+    "phrase": "am Computer arbeiten",
+    "topic": "ARBEIT",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Handy",
+      "plural": "Handys"
+    },
+    "accepted": [
+      {
+        "article": "das",
+        "lemma": "Telefon",
+        "plural": "Telefone"
+      },
+      {
+        "article": "das",
+        "lemma": "Smartphone",
+        "plural": "Smartphones"
+      }
+    ],
+    "emoji": "📱",
+    "definition": "Damit telefonierst du und schreibst Nachrichten.",
+    "example": "Mein [Handy] ist leer, ich muss es laden.",
+    "phrase": "das Handy ausmachen",
+    "topic": "ALLTAG",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Wochenende",
+      "plural": "Wochenenden"
+    },
+    "emoji": "🏖️",
+    "definition": "Samstag und Sonntag",
+    "example": "Am [Wochenende] schlafe ich lange.",
+    "phrase": "am Wochenende frei haben",
+    "topic": "TERMINE",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Kasse",
+      "plural": "Kassen"
+    },
+    "emoji": "🛍️",
+    "definition": "Dort bezahlst du im Supermarkt.",
+    "example": "Bitte bezahlen Sie vorne an [der~der/die/das] Kasse.",
+    "phrase": "an der Kasse stehen",
+    "topic": "BANK",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Hobby",
+      "plural": "Hobbys"
+    },
+    "emoji": "⚽",
+    "definition": "zum Beispiel Sport, Musik oder Lesen in der freien Zeit",
+    "example": "Mein liebstes [Hobby] ist Kochen.",
+    "phrase": "ein Hobby haben",
+    "topic": "FREUNDE",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "E-Mail",
+      "plural": "E-Mails"
+    },
+    "accepted": [
+      {
+        "article": "die",
+        "lemma": "Mail",
+        "plural": "Mails"
+      },
+      {
+        "article": "die",
+        "lemma": "Nachricht",
+        "plural": "Nachrichten"
+      }
+    ],
+    "emoji": "📧",
+    "definition": "Post, die du am Computer schreibst und schickst",
+    "example": "Ich schreibe Ihnen heute noch [eine~ein] E-Mail.",
+    "phrase": "eine E-Mail schicken",
+    "topic": "ARBEIT",
+    "level": "A1",
+    "confusableGroup": "post"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Kaffee",
+      "plural": "Kaffees"
+    },
+    "isPluralRare": true,
+    "emoji": "☕",
+    "definition": "Dieses Getränk ist heiß und dunkel und macht dich wach.",
+    "example": "Ich trinke [meinen~mein] Kaffee ohne Zucker.",
+    "phrase": "einen Kaffee trinken",
+    "topic": "ALLTAG",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Treffen",
+      "plural": "Treffen"
+    },
+    "accepted": [
+      {
+        "article": "die",
+        "lemma": "Verabredung",
+        "plural": "Verabredungen"
+      },
+      {
+        "article": "die",
+        "lemma": "Besprechung",
+        "plural": "Besprechungen"
+      },
+      {
+        "article": "die",
+        "lemma": "Versammlung",
+        "plural": "Versammlungen"
+      },
+      {
+        "article": "das",
+        "lemma": "Meeting",
+        "plural": "Meetings"
+      }
+    ],
+    "emoji": "🤝",
+    "definition": "Mehrere Personen kommen an einem Ort zusammen.",
+    "example": "Das [Treffen] beginnt um drei Uhr im Café.",
+    "phrase": "ein Treffen planen",
+    "topic": "TERMINE",
+    "level": "A2",
+    "confusableGroup": "treffen"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Passwort",
+      "plural": "Passwörter"
+    },
+    "accepted": [
+      {
+        "article": "das",
+        "lemma": "Kennwort",
+        "plural": "Kennwörter"
+      }
+    ],
+    "emoji": "🔐",
+    "definition": "geheime Buchstaben und Zahlen für dein Konto im Internet",
+    "example": "Ich habe mein [Passwort] vergessen.",
+    "phrase": "das Passwort ändern",
+    "topic": "BANK",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Foto",
+      "plural": "Fotos"
+    },
+    "emoji": "📷",
+    "definition": "ein Bild, gemacht mit dem Handy oder der Kamera",
+    "example": "Kannst du bitte ein [Foto] von uns machen?",
+    "phrase": "ein Foto machen",
+    "topic": "FREUNDE",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Aufgabe",
+      "plural": "Aufgaben"
+    },
+    "accepted": [
+      {
+        "article": "der",
+        "lemma": "Auftrag",
+        "plural": "Aufträge"
+      }
+    ],
+    "emoji": "✅",
+    "definition": "etwas, was du bei der Arbeit machen musst",
+    "example": "Diese [Aufgabe] ist nicht schwer.",
+    "phrase": "eine Aufgabe erledigen",
+    "topic": "ARBEIT",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Brot",
+      "plural": "Brote"
+    },
+    "accepted": [
+      {
+        "article": "das",
+        "lemma": "Brötchen",
+        "plural": "Brötchen"
+      }
+    ],
+    "emoji": "🍞",
+    "definition": "Essen aus Mehl vom Bäcker, oft mit Butter und Käse",
+    "example": "Kaufst du bitte noch ein [Brot]?",
+    "phrase": "Brot backen",
+    "topic": "ALLTAG",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Urlaub",
+      "plural": "Urlaube"
+    },
+    "isPluralRare": true,
+    "emoji": "✈️",
+    "definition": "freie Tage, die du von deiner Firma bekommst",
+    "example": "Im Sommer nehme ich zwei Wochen [Urlaub].",
+    "phrase": "Urlaub nehmen",
+    "topic": "TERMINE",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Versicherung",
+      "plural": "Versicherungen"
+    },
+    "emoji": "☂️",
+    "definition": "Du bezahlst jeden Monat und bekommst Geld, wenn etwas kaputtgeht.",
+    "example": "Brauche ich für das Auto [eine~ein] Versicherung?",
+    "phrase": "eine Versicherung abschließen",
+    "topic": "BANK",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Gespräch",
+      "plural": "Gespräche"
+    },
+    "accepted": [
+      {
+        "article": "die",
+        "lemma": "Unterhaltung",
+        "plural": "Unterhaltungen"
+      },
+      {
+        "article": "der",
+        "lemma": "Dialog",
+        "plural": "Dialoge"
+      }
+    ],
+    "emoji": "🗣️",
+    "definition": "Zwei Personen reden miteinander.",
+    "example": "Das [Gespräch] mit meiner Freundin war schön.",
+    "phrase": "ein Gespräch führen",
+    "topic": "FREUNDE",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Bewerbung",
+      "plural": "Bewerbungen"
+    },
+    "emoji": "📨",
+    "definition": "Du schickst einen Brief und deinen Lebenslauf, weil du eine Stelle möchtest.",
+    "example": "Ich schreibe gerade [eine~ein] Bewerbung.",
+    "phrase": "eine Bewerbung schreiben",
+    "topic": "ARBEIT",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Wäsche",
+      "plural": "Wäschen"
+    },
+    "isPluralRare": true,
+    "emoji": "🧺",
+    "definition": "Hosen, Hemden und Socken, die wieder sauber werden müssen",
+    "example": "Ich muss heute noch [die~der/die/das] Wäsche machen.",
+    "phrase": "die Wäsche aufhängen",
+    "topic": "ALLTAG",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Anruf",
+      "plural": "Anrufe"
+    },
+    "emoji": "📞",
+    "definition": "Jemand möchte mit dir am Telefon sprechen.",
+    "example": "Ich warte auf [einen~ein] Anruf vom Arzt.",
+    "phrase": "einen Anruf bekommen",
+    "topic": "TERMINE",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Kunde",
+      "plural": "Kunden"
+    },
+    "female": {
+      "article": "die",
+      "lemma": "Kundin",
+      "plural": "Kundinnen"
+    },
+    "accepted": [
+      {
+        "article": "der",
+        "lemma": "Käufer",
+        "plural": "Käufer"
+      }
+    ],
+    "emoji": "🧍",
+    "definition": "Diese Person kauft etwas in einem Geschäft.",
+    "example": "Der [Kunde] wartet schon an der Kasse.",
+    "phrase": "einen Kunden beraten",
+    "topic": "BANK",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Kuchen",
+      "plural": "Kuchen"
+    },
+    "accepted": [
+      {
+        "article": "die",
+        "lemma": "Torte",
+        "plural": "Torten"
+      }
+    ],
+    "emoji": "🍰",
+    "definition": "süßes Essen aus dem Ofen, oft zum Geburtstag",
+    "example": "Ich backe am Samstag [einen~ein] Kuchen.",
+    "phrase": "einen Kuchen backen",
+    "topic": "FREUNDE",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Stelle",
+      "plural": "Stellen"
+    },
+    "accepted": [
+      {
+        "article": "der",
+        "lemma": "Job",
+        "plural": "Jobs"
+      },
+      {
+        "article": "der",
+        "lemma": "Arbeitsplatz",
+        "plural": "Arbeitsplätze"
+      },
+      {
+        "article": "der",
+        "lemma": "Beruf",
+        "plural": "Berufe"
+      }
+    ],
+    "emoji": "🪧",
+    "definition": "Arbeit in einer Firma, zum Beispiel als Köchin oder Fahrer",
+    "example": "Sie sucht [eine~ein] neue Stelle.",
+    "phrase": "eine Stelle suchen",
+    "topic": "ARBEIT",
+    "level": "A2",
+    "confusableGroup": "arbeit"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Wetter",
+      "plural": "Wetter"
+    },
+    "isPluralRare": true,
+    "emoji": "🌦️",
+    "definition": "So ist es draußen: Sonne, Regen, Wind oder Schnee.",
+    "example": "Das [Wetter] ist heute sehr schön.",
+    "phrase": "über das Wetter sprechen",
+    "topic": "ALLTAG",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Uhr",
+      "plural": "Uhren"
+    },
+    "accepted": [
+      {
+        "article": "die",
+        "lemma": "Armbanduhr",
+        "plural": "Armbanduhren"
+      }
+    ],
+    "emoji": "⌚",
+    "definition": "Darauf siehst du, wie spät es ist.",
+    "example": "[Meine~mein] Uhr geht fünf Minuten vor.",
+    "phrase": "auf die Uhr schauen",
+    "topic": "TERMINE",
+    "level": "A1",
+    "confusableGroup": "uhr"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Münze",
+      "plural": "Münzen"
+    },
+    "emoji": "🪙",
+    "definition": "rundes Geld aus Metall",
+    "example": "Ich brauche [eine~ein] Münze für den Einkaufswagen.",
+    "phrase": "mit Münzen bezahlen",
+    "topic": "BANK",
+    "level": "A2",
+    "confusableGroup": "bargeld"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Ausflug",
+      "plural": "Ausflüge"
+    },
+    "emoji": "🏞️",
+    "definition": "Du fährst für einen Tag an einen schönen Ort.",
+    "example": "Am Sonntag machen wir [einen~ein] Ausflug an den See.",
+    "phrase": "einen Ausflug machen",
+    "topic": "FREUNDE",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Team",
+      "plural": "Teams"
+    },
+    "accepted": [
+      {
+        "article": "die",
+        "lemma": "Gruppe",
+        "plural": "Gruppen"
+      },
+      {
+        "article": "die",
+        "lemma": "Mannschaft",
+        "plural": "Mannschaften"
+      }
+    ],
+    "emoji": "🙌",
+    "definition": "mehrere Personen, die gemeinsam an einem Ziel arbeiten",
+    "example": "Wir sind ein gutes [Team].",
+    "phrase": "im Team arbeiten",
+    "topic": "ARBEIT",
+    "level": "A1",
+    "confusableGroup": "gruppe"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Straße",
+      "plural": "Straßen"
+    },
+    "emoji": "🛣️",
+    "definition": "Dort fahren die Autos in der Stadt.",
+    "example": "In [unserer~unser] Straße gibt es viele Bäume.",
+    "phrase": "über die Straße gehen",
+    "topic": "ALLTAG",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Amt",
+      "plural": "Ämter"
+    },
+    "accepted": [
+      {
+        "article": "die",
+        "lemma": "Behörde",
+        "plural": "Behörden"
+      },
+      {
+        "article": "das",
+        "lemma": "Rathaus",
+        "plural": "Rathäuser"
+      }
+    ],
+    "emoji": "🪪",
+    "definition": "Dort bekommst du einen Ausweis und wichtige Papiere vom Staat.",
+    "example": "Ich muss morgen zum [Amt].",
+    "phrase": "beim Amt anrufen",
+    "topic": "TERMINE",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Schein",
+      "plural": "Scheine"
+    },
+    "accepted": [
+      {
+        "article": "der",
+        "lemma": "Geldschein",
+        "plural": "Geldscheine"
+      },
+      {
+        "article": "die",
+        "lemma": "Banknote",
+        "plural": "Banknoten"
+      }
+    ],
+    "emoji": "💶",
+    "definition": "Geld aus Papier, zum Beispiel zehn Euro",
+    "example": "Können Sie [diesen~dieser/diese/dieses] Schein wechseln?",
+    "phrase": "einen Schein wechseln",
+    "topic": "BANK",
+    "level": "A2",
+    "confusableGroup": "bargeld"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Spiel",
+      "plural": "Spiele"
+    },
+    "emoji": "🎲",
+    "definition": "Alle kennen die Regeln, haben Spaß, und am Ende gewinnt jemand.",
+    "example": "Das [Spiel] dauert ungefähr eine Stunde.",
+    "phrase": "ein Spiel gewinnen",
+    "topic": "FREUNDE",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Erfahrung",
+      "plural": "Erfahrungen"
+    },
+    "emoji": "🧠",
+    "definition": "Was du schon gemacht hast und deshalb gut kannst",
+    "example": "Haben Sie schon [Erfahrung] mit Kindern?",
+    "phrase": "Erfahrung haben",
+    "topic": "ARBEIT",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Zug",
+      "plural": "Züge"
+    },
+    "accepted": [
+      {
+        "article": "die",
+        "lemma": "Bahn",
+        "plural": "Bahnen"
+      }
+    ],
+    "emoji": "🚆",
+    "definition": "Damit fährst du vom Bahnhof in eine andere Stadt.",
+    "example": "Ich fahre mit [dem~der/die/das] Zug nach Berlin.",
+    "phrase": "den Zug verpassen",
+    "topic": "ALLTAG",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Formular",
+      "plural": "Formulare"
+    },
+    "accepted": [
+      {
+        "article": "der",
+        "lemma": "Antrag",
+        "plural": "Anträge"
+      }
+    ],
+    "emoji": "📄",
+    "definition": "Dort schreibst du deinen Namen, deine Adresse und dein Geburtsdatum hinein.",
+    "example": "Bitte füllen Sie das [Formular] aus.",
+    "phrase": "ein Formular ausfüllen",
+    "topic": "TERMINE",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Quittung",
+      "plural": "Quittungen"
+    },
+    "accepted": [
+      {
+        "article": "der",
+        "lemma": "Kassenbon",
+        "plural": "Kassenbons"
+      },
+      {
+        "article": "der",
+        "lemma": "Kassenzettel",
+        "plural": "Kassenzettel"
+      },
+      {
+        "article": "der",
+        "lemma": "Beleg",
+        "plural": "Belege"
+      }
+    ],
+    "emoji": "🧾",
+    "definition": "Dieses Papier zeigt, dass du schon bezahlt hast.",
+    "example": "Kann ich bitte [eine~ein] Quittung bekommen?",
+    "phrase": "um eine Quittung bitten",
+    "topic": "BANK",
+    "level": "A2",
+    "confusableGroup": "rechnung"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Besuch",
+      "plural": "Besuche"
+    },
+    "accepted": [
+      {
+        "article": "der",
+        "lemma": "Gast",
+        "plural": "Gäste"
+      }
+    ],
+    "emoji": "🚪",
+    "definition": "Jemand kommt zu dir nach Hause, zum Beispiel am Sonntag.",
+    "example": "Am Wochenende bekommen wir [Besuch] von Freunden.",
+    "phrase": "Besuch bekommen",
+    "topic": "FREUNDE",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Ausbildung",
+      "plural": "Ausbildungen"
+    },
+    "accepted": [
+      {
+        "article": "die",
+        "lemma": "Lehre",
+        "plural": "Lehren"
+      }
+    ],
+    "emoji": "🛠️",
+    "definition": "Du lernst ungefähr drei Jahre lang einen Beruf in einer Firma.",
+    "example": "Mein Bruder macht [eine~ein] Ausbildung als Koch.",
+    "phrase": "eine Ausbildung machen",
+    "topic": "ARBEIT",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Fahrrad",
+      "plural": "Fahrräder"
+    },
+    "accepted": [
+      {
+        "article": "das",
+        "lemma": "Rad",
+        "plural": "Räder"
+      }
+    ],
+    "emoji": "🚲",
+    "definition": "Damit bist du ohne Motor schnell in der Stadt unterwegs.",
+    "example": "Ich komme mit [dem~der/die/das] Fahrrad zur Arbeit.",
+    "phrase": "Fahrrad fahren",
+    "topic": "ALLTAG",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Wartezimmer",
+      "plural": "Wartezimmer"
+    },
+    "emoji": "🪑",
+    "definition": "Dort sitzt du beim Arzt, bis du an der Reihe bist.",
+    "example": "Im [Wartezimmer] sitzen heute viele Leute.",
+    "phrase": "im Wartezimmer sitzen",
+    "topic": "TERMINE",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Gehalt",
+      "plural": "Gehälter"
+    },
+    "accepted": [
+      {
+        "article": "der",
+        "lemma": "Lohn",
+        "plural": "Löhne"
+      },
+      {
+        "article": "das",
+        "lemma": "Einkommen",
+        "plural": "Einkommen"
+      }
+    ],
+    "emoji": "📈",
+    "definition": "Geld, das du jeden Monat für deine Arbeit bekommst",
+    "example": "Mein [Gehalt] kommt am Ende des Monats.",
+    "phrase": "ein gutes Gehalt bekommen",
+    "topic": "BANK",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Gruppe",
+      "plural": "Gruppen"
+    },
+    "accepted": [
+      {
+        "article": "das",
+        "lemma": "Team",
+        "plural": "Teams"
+      }
+    ],
+    "emoji": "👥",
+    "definition": "mehrere Personen, die etwas zusammen machen",
+    "example": "[Unsere~unser] Gruppe trifft sich jeden Dienstag.",
+    "phrase": "in einer Gruppe lernen",
+    "topic": "FREUNDE",
+    "level": "A1",
+    "confusableGroup": "gruppe"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Problem",
+      "plural": "Probleme"
+    },
+    "accepted": [
+      {
+        "article": "die",
+        "lemma": "Schwierigkeit",
+        "plural": "Schwierigkeiten"
+      }
+    ],
+    "emoji": "⚠️",
+    "definition": "etwas Schwieriges, für das du eine Lösung brauchst",
+    "example": "Wir haben ein [Problem] mit dem Drucker.",
+    "phrase": "ein Problem lösen",
+    "topic": "ARBEIT",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Spiegel",
+      "plural": "Spiegel"
+    },
+    "emoji": "🪞",
+    "definition": "Darin siehst du dein Gesicht.",
+    "example": "Im Bad hängt ein großer [Spiegel].",
+    "phrase": "in den Spiegel schauen",
+    "topic": "ALLTAG",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Rezept",
+      "plural": "Rezepte"
+    },
+    "emoji": "💊",
+    "definition": "Mit diesem Papier bekommst du Medikamente in der Apotheke.",
+    "example": "Der Arzt schreibt mir ein [Rezept].",
+    "phrase": "ein Rezept abholen",
+    "topic": "TERMINE",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "die",
+      "lemma": "Adresse",
+      "plural": "Adressen"
+    },
+    "accepted": [
+      {
+        "article": "die",
+        "lemma": "Anschrift",
+        "plural": "Anschriften"
+      }
+    ],
+    "emoji": "📮",
+    "definition": "Straße, Hausnummer und Stadt, wo du wohnst",
+    "example": "Wie ist Ihre neue [Adresse]?",
+    "phrase": "die Adresse ändern",
+    "topic": "BANK",
+    "level": "A1"
+  },
+  {
+    "noun": {
+      "article": "der",
+      "lemma": "Verein",
+      "plural": "Vereine"
+    },
+    "accepted": [
+      {
+        "article": "der",
+        "lemma": "Klub",
+        "plural": "Klubs"
+      },
+      {
+        "article": "der",
+        "lemma": "Club",
+        "plural": "Clubs"
+      }
+    ],
+    "emoji": "🤸",
+    "definition": "Dort bist du Mitglied und machst mit anderen Sport oder Musik.",
+    "example": "Ich spiele Fußball in [einem~ein] Verein.",
+    "phrase": "in einem Verein sein",
+    "topic": "FREUNDE",
+    "level": "A2"
+  },
+  {
+    "noun": {
+      "article": "das",
+      "lemma": "Praktikum",
+      "plural": "Praktika"
+    },
+    "emoji": "🧑‍🎓",
+    "definition": "Du arbeitest kurz in einer Firma und lernst den Beruf kennen.",
+    "example": "Im Sommer mache ich ein [Praktikum].",
+    "phrase": "ein Praktikum machen",
+    "topic": "ARBEIT",
+    "level": "A2"
+  }
+]

@@ -66,14 +66,15 @@ First version: about 100 words, 12 new words per day. Topics: daily life, appoin
 One branch and one pull request per story, in this order. Stories 1 to 4 are approved. After story 4 there is a break: the owner learns with the app for a few days. The others need a new go-ahead.
 
 - [x] 1. BE: lexicon import from the dictionary data, repeatable without duplicates, with source credit
-- [ ] 2. DID: about 100 words with level, topic, simple German definition and example
+- [x] 2. DID: about 100 nouns with level, topic, simple German definition, example and one common phrase
   - The owner approves a table of 20 finished words before the rest is written.
   - Articles and plurals come only from the dictionary data.
   - A separate reviewer agent, which has not seen how the texts were written, checks the German, the level, a second possible answer, and whether the definition fits. A word in doubt is removed.
 - [ ] 3. BE: FSRS review with separate cards for article and meaning, daily new words, reported words are not taught until they are checked
 - [ ] 4. FE: learning steps 1 to 3 and reviews
   - Colours with text, full keyboard control (1/2/3 for der/die/das)
-  - The article question hides the plural until the answer. Then article, word and plural are shown together.
+  - The article question hides plural, example and phrase until the answer, because they can give away the gender. Then everything is shown together.
+  - A second word that also fits the definition is accepted, and the expected word is always shown too.
   - Audio with the browser's German voice. Without one, the button is hidden.
   - A button `Fehler melden` on each word
 - [ ] 5. BE: `ai` module with schema validation, monthly budget and cost log. SEC: AI key only on the server, budget stop tested
@@ -82,7 +83,7 @@ One branch and one pull request per story, in this order. Stories 1 to 4 are app
 - [ ] 6. BE and FE: learning step 4, an own sentence checked by AI
 - [ ] 7. BE and FE: word list with search, add own word, number of new words per day
 - [ ] 8. FE: speed round
-- [ ] 9. DID: more words, up to the first 1,000
+- [ ] 9. DID: more words, up to the first 1,000. The next package starts with about 50 common verbs with Präsens and Perfekt, because the owner wants to speak.
 - [ ] 10. BE and DID: nouns with adjective endings, such as _der Bekannte / ein Bekannter_ and _der Angestellte / ein Angestellter_. The import leaves them out until the app can teach both forms.
 
 Each story brings its own tests. QA must cover scheduling, unverified nouns and words with two genders.
