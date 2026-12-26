@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { logIn, OTHER, OWNER, RECOVERY_CODES } from './log-in';
+import { test } from './test';
 
 const heading = 'Anmelden';
 

@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { logIn, RECOVERY_CODES } from './log-in';
+import { test } from './test';
 
 const LIGHT_PAGE = 'rgb(250, 250, 249)';
 const DARK_PAGE = 'rgb(22, 22, 24)';
