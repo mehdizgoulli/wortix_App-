@@ -31,6 +31,16 @@ If the key is lost or changed:
 - Password, recovery codes and learning data are not affected.
 - To repair it, put a new key into `.env` and run `pnpm owner:reset`.
 
+## Reported words
+
+A word with „Fehler melden“ is no longer taught. To go through the reported words:
+
+```bash
+pnpm words:check
+```
+
+Answer "yes" if everything is right, and the word comes back. If something is wrong, answer "no", correct `apps/api/content/nouns.json`, run `pnpm db:seed` and then `pnpm words:check` again.
+
 ## Backup
 
 The database must be running (`docker compose -f infra/compose.dev.yml up -d`).

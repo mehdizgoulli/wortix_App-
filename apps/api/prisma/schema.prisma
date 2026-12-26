@@ -18,6 +18,9 @@ model User {
   updatedAt           DateTime       @updatedAt @db.Timestamptz(3)
   sessions            Session[]
   recoveryCodes       RecoveryCode[]
+  userWords           UserWord[]
+  wordReports         WordReport[]
+  cards               Card[]
 }
 
 /// The token itself is only in the cookie. Logging out deletes the row.
@@ -128,4 +131,76 @@ model Word {
   position        Int
   /// False when the word was removed from the file. What was learned stays.
   isActive        Boolean
+  userWords       UserWord[]
+  reports         WordReport[]
+  cards           Card[]
+}
+
+enum LearningStep {
+  ARTIKEL
+  BEDEUTUNG
+  SATZ
+  FERTIG
+}
+
+/// A word that the learner has started. `step` is what is asked next.
+model UserWord {
+  id        String       @id @default(uuid(7)) @db.Uuid
+  userId    String       @db.Uuid
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  wordId    String       @db.Uuid
+  word      Word         @relation(fields: [wordId], references: [id], onDelete: Restrict)
+  step      LearningStep
+  startedAt DateTime     @db.Timestamptz(3)
+
+  @@unique([userId, wordId])
+}
+
+/// While this row exists, the word is not taught. `pnpm words:check` deletes it.
+model WordReport {
+  userId     String   @db.Uuid
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  wordId     String   @db.Uuid
+  word       Word     @relation(fields: [wordId], references: [id], onDelete: Restrict)
+  reportedAt DateTime @db.Timestamptz(3)
+
+  @@id([userId, wordId])
+}
+
+enum CardType {
+  ARTIKEL
+  BEDEUTUNG
+}
+
+/// The FSRS memory state of one question about one word.
+model Card {
+  id             String      @id @default(uuid(7)) @db.Uuid
+  userId         String      @db.Uuid
+  user           User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  wordId         String      @db.Uuid
+  word           Word        @relation(fields: [wordId], references: [id], onDelete: Restrict)
+  type           CardType
+  stability      Float
+  difficulty     Float
+  reps           Int
+  lapses         Int
+  lastReviewedAt DateTime    @db.Timestamptz(3)
+  /// Always midnight in Berlin, so a card is due for the whole day.
+  dueAt          DateTime    @db.Timestamptz(3)
+  reviewLogs     ReviewLog[]
+
+  @@unique([userId, wordId, type])
+  @@index([userId, dueAt])
+}
+
+/// Append-only: the app user may not change or delete rows.
+model ReviewLog {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  cardId     String   @db.Uuid
+  card       Card     @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  isCorrect  Boolean
+  durationMs Int
+  reviewedAt DateTime @db.Timestamptz(3)
+
+  @@index([cardId])
 }

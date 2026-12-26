@@ -7,6 +7,7 @@ import { CoreModule } from './core/core.module.js';
 import { HealthController } from './health/health.controller.js';
 import { HealthService } from './health/health.service.js';
 import { httpLoggerOptions } from './logging/http-logger.js';
+import { VocabularyModule } from './vocabulary/vocabulary.module.js';
 
 @Module({})
 export class AppModule {
@@ -17,6 +18,7 @@ export class AppModule {
         LoggerModule.forRoot({ pinoHttp: [httpLoggerOptions, logStream] }),
         CoreModule.register(env),
         AuthModule,
+        VocabularyModule,
       ],
       controllers: [HealthController],
       providers: [HealthService],

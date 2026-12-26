@@ -84,6 +84,7 @@ pnpm owner:create      # your account, first time only; you type the password
 pnpm owner:reset       # new password and new authenticator key, e.g. after losing the phone
 pnpm db:backup         # save the local database to ~/wortix-backups
 pnpm db:restore        # bring back the newest backup, or the file you name
+pnpm words:check       # go through the words reported with "Fehler melden"
 pnpm dev               # web :3000, api :4000
 pnpm check             # format, lint, typecheck, unit tests
 pnpm test:integration
