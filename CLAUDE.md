@@ -73,6 +73,7 @@ infra/            Dockerfiles, compose files, Caddyfile, backup scripts
 
 ```bash
 pnpm install
+cp .env.example .env    # first time only, then fill in
 docker compose -f infra/compose.dev.yml up -d   # Postgres on localhost:5433
 pnpm db:migrate        # apply migrations
 pnpm db:seed           # lexicon + grammar curriculum
