@@ -1,6 +1,6 @@
 import { execFile } from 'node:child_process';
 import { resolve } from 'node:path';
-import { startDatabase } from './start-database.js';
+import { startDatabase } from './start-database.ts';
 
 const apiDir = resolve(import.meta.dirname, '..');
 

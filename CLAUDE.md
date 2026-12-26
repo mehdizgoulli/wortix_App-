@@ -84,7 +84,7 @@ pnpm dev               # web :3000, api :4000
 pnpm check             # format, lint, typecheck, unit tests
 pnpm test:integration
 pnpm --filter @wortix/web exec playwright install chromium   # browser for the E2E tests, first time only
-pnpm test:e2e          # starts the built web app on :3100 itself
+pnpm test:e2e          # starts web on :3100, API on :4100 and a database itself
 ```
 
 ## Code rules

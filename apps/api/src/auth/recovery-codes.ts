@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { inGroupsOfFour, toBase32 } from './domain/base32.js';
+import { inGroupsOfFour, toBase32 } from './domain/base32.ts';
 
 const CODE_COUNT = 10;
 /** 80 random bits, so a fast hash is enough: the codes cannot be guessed from a list. */
