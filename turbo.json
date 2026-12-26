@@ -2,10 +2,12 @@
   "$schema": "https://turborepo.com/schema.json",
   "tasks": {
     "generate": {
-      "inputs": ["prisma/schema.prisma", "prisma.config.ts"],
-      "outputs": ["src/generated/**"]
+      "outputs": ["src/generated/**", "next-env.d.ts", ".next/types/**"]
     },
-    "build": { "dependsOn": ["^build", "generate"], "outputs": ["dist/**"] },
+    "build": {
+      "dependsOn": ["^build", "generate"],
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**", "!.next/dev/**"]
+    },
     "dev": { "dependsOn": ["^build", "generate"], "cache": false, "persistent": true },
     "lint": { "dependsOn": ["^build", "generate"] },
     "typecheck": { "dependsOn": ["^build", "generate"] },
