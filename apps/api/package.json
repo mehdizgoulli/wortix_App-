@@ -9,6 +9,7 @@
     "dev": "nest start --watch",
     "start": "node dist/main.js",
     "db:migrate": "prisma migrate deploy",
+    "db:seed": "node dist/cli/db-seed.js",
     "owner:create": "node dist/cli/owner-create.js",
     "owner:reset": "node dist/cli/owner-reset.js",
     "lint": "eslint . --max-warnings 0",

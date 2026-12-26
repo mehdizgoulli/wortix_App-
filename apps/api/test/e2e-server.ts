@@ -8,7 +8,7 @@ import { startMigratedDatabase } from './prisma-cli.ts';
 
 const PASSWORD = 'grüner Apfelbaum 7';
 const ACCOUNTS = [
-  { email: 'lernende@example.org', codeLetters: ['A', 'B', 'E'] },
+  { email: 'lernende@example.org', codeLetters: ['A', 'B', 'E', 'F'] },
   { email: 'andere@example.org', codeLetters: ['C', 'D'] },
 ];
 

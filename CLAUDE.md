@@ -79,7 +79,7 @@ pnpm install
 cp .env.example .env    # first time only, then fill in
 docker compose -f infra/compose.dev.yml up -d   # Postgres on localhost:5433
 pnpm db:migrate        # apply migrations
-pnpm db:seed           # lexicon + grammar curriculum
+pnpm db:seed           # lexicon, needs internet; grammar curriculum from Sprint 4
 pnpm owner:create      # your account, first time only; you type the password
 pnpm owner:reset       # new password and new authenticator key, e.g. after losing the phone
 pnpm db:backup         # save the local database to ~/wortix-backups
