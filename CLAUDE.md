@@ -96,6 +96,7 @@ pnpm test:e2e
 
 ## Security rules (short version, full list in the `security-check` skill)
 
+- The app must not go online before the login sprint is finished and `security-check` has no open high-risk finding.
 - Secrets live only in environment variables. Never commit, log or print them. Do not open `.env`.
 - Every route needs a login by default. A public route needs an explicit `@Public()` and a reason.
 - Validate all input with Zod. Validate AI output too, because it is untrusted input.

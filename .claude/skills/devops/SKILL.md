@@ -12,10 +12,12 @@ Run in parallel where possible, under 10 minutes in total:
 3. Unit tests, then integration tests with Postgres
 4. Build
 5. E2E tests against the built app
-6. Security: gitleaks, `pnpm audit`, Semgrep, Trivy on the images
+6. Security: gitleaks, `pnpm audit`, Semgrep, Trivy on the images (from Sprint 3 on)
 7. Migration check: apply all migrations to an empty database and confirm there is no schema drift
 
-## CD (after merge to `main`)
+## CD (after merge to `main`, from Sprint 3 on)
+Never deploy before the login sprint is finished and `security-check` has no open high-risk finding.
+
 1. Build images once, tag them with the commit SHA, push to GHCR.
 2. Wait for manual approval (GitHub environment `production`).
 3. Back up the database.
@@ -50,6 +52,7 @@ Migrations must work with the previous app version, or rollback is not possible.
 - Update weekly in groups. Major versions get their own pull request.
 
 ## Backups
+Until Sprint 3 the database is only on the owner's computer: one command to back up, one to restore. On the server:
 - Daily encrypted dump, stored on a different provider or account than the server.
 - Keep 7 daily, 4 weekly and 6 monthly copies.
 - Test a restore every quarter. A backup that was never restored does not count.
