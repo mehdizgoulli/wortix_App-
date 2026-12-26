@@ -1,5 +1,5 @@
-import { MessagePage } from '../components/ui/message-page';
-import { de } from '../messages/de';
+import { MessagePage } from '../../components/ui/message-page';
+import { de } from '../../messages/de';
 
 export default function HomePage() {
   return (

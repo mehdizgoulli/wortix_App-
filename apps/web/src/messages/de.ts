@@ -8,6 +8,30 @@ export const de = {
     label: 'Farben',
     options: { system: 'Automatisch', light: 'Hell', dark: 'Dunkel' },
   },
+  login: {
+    title: 'Anmelden',
+    email: 'E-Mail',
+    password: 'Passwort',
+    code: 'Code',
+    codeHint: 'Sechs Zahlen aus deiner App. Handy weg? Dann nimm einen Ersatzcode.',
+    submit: 'Anmelden',
+    sending: 'Einen Moment …',
+    errors: {
+      wrong: 'E-Mail, Passwort oder Code ist falsch. Nimm bitte auch einen neuen Code.',
+      invalid: 'Prüf bitte deine E-Mail-Adresse.',
+      waitOneMinute: 'Zu viele Versuche. Warte bitte eine Minute.',
+      waitMinutes: (minutes: number) =>
+        `Zu viele Versuche. Warte bitte ${minutes.toLocaleString('de-DE')} Minuten.`,
+      wrongAddress: 'Du hast eine falsche Adresse geöffnet. Nimm bitte die Adresse von Wortix.',
+      offline: 'Keine Verbindung. Versuch es bitte gleich noch einmal.',
+      unknown: 'Das hat nicht geklappt. Versuch es bitte gleich noch einmal.',
+    },
+  },
+  userMenu: {
+    logOut: 'Abmelden',
+    logOutEverywhere: 'Auf allen Geräten abmelden',
+    failed: 'Du bist noch angemeldet. Versuch es bitte noch einmal.',
+  },
   home: {
     title: 'Willkommen bei Wortix',
     intro: 'Hier lernst du Deutsch, jeden Tag ein bisschen.',
