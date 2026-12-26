@@ -49,3 +49,36 @@ model LoginThrottle {
   lastAttemptAt DateTime  @db.Timestamptz(3)
   blockedUntil  DateTime? @db.Timestamptz(3)
 }
+
+enum PartOfSpeech {
+  NOUN
+  VERB
+  ADJECTIVE
+  OTHER
+}
+
+enum Gender {
+  MASCULINE
+  FEMININE
+  NEUTER
+}
+
+enum LexiconStatus {
+  VERIFIED
+  UNVERIFIED
+}
+
+/// A verified noun without gender exists only in the plural. One without plurals has no plural.
+/// Both rules, and a unique index that also compares empty genders, are in the migration.
+model LexiconEntry {
+  id           String        @id @default(uuid(7)) @db.Uuid
+  lemma        String
+  partOfSpeech PartOfSpeech
+  gender       Gender?
+  plurals      String[]
+  source       String
+  status       LexiconStatus
+
+  /// Plurals belong to the key: die Bank, Bänke and die Bank, Banken are two words.
+  @@unique([lemma, partOfSpeech, gender, plurals])
+}

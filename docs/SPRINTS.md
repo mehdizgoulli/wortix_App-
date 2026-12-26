@@ -65,7 +65,7 @@ First version: about 100 words, 12 new words per day. Topics: daily life, appoin
 
 One branch and one pull request per story, in this order. Stories 1 to 4 are approved. After story 4 there is a break: the owner learns with the app for a few days. The others need a new go-ahead.
 
-- [ ] 1. BE: lexicon import from the dictionary data, repeatable without duplicates, with source credit
+- [x] 1. BE: lexicon import from the dictionary data, repeatable without duplicates, with source credit
 - [ ] 2. DID: about 100 words with level, topic, simple German definition and example
   - The owner approves a table of 20 finished words before the rest is written.
   - Articles and plurals come only from the dictionary data.

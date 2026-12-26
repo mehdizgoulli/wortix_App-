@@ -12,20 +12,20 @@ A modular monolith. Web and API share one origin, so cookies stay strict and no 
 
 ## API modules
 
-| Module                 | Responsibility                               |
-| ---------------------- | -------------------------------------------- |
-| `auth`                 | Login, sessions, TOTP                        |
-| `lexicon`              | Verified words: gender, plural, forms, level |
-| `vocabulary`           | Learner's words, cards, daily new words      |
-| `review`               | FSRS scheduling, due queue                   |
-| `grammar`              | Curriculum, topic status, mastery            |
-| `exercises`            | Generate, validate, serve and grade          |
-| `writing`              | Themes, submissions, marking, review         |
-| `reading`, `listening` | Texts, questions, audio                      |
-| `mistakes`             | Error log and practice from errors           |
-| `planning`             | Daily session                                |
-| `dashboard`            | Read-only statistics                         |
-| `ai`                   | The only place that talks to OpenAI          |
+| Module                 | Responsibility                          |
+| ---------------------- | --------------------------------------- |
+| `auth`                 | Login, sessions, TOTP                   |
+| `lexicon`              | Verified words: gender, plural          |
+| `vocabulary`           | Learner's words, cards, daily new words |
+| `review`               | FSRS scheduling, due queue              |
+| `grammar`              | Curriculum, topic status, mastery       |
+| `exercises`            | Generate, validate, serve and grade     |
+| `writing`              | Themes, submissions, marking, review    |
+| `reading`, `listening` | Texts, questions, audio                 |
+| `mistakes`             | Error log and practice from errors      |
+| `planning`             | Daily session                           |
+| `dashboard`            | Read-only statistics                    |
+| `ai`                   | The only place that talks to OpenAI     |
 
 `core` holds the database connection and the environment. Every module can use it.
 
@@ -50,7 +50,7 @@ All ids are UUIDs, all times are `timestamptz` in UTC. Learner tables have `user
 - `RecoveryCode`: codeHash. Using a code deletes the row.
 - `LoginThrottle`: key, attempts, lastAttemptAt, blockedUntil
 - `Session`: tokenHash, createdAt, lastSeenAt. Logging out deletes the row, so it ends at once.
-- `LexiconEntry`: lemma, partOfSpeech, gender, plural, forms, level, source, status
+- `LexiconEntry`: lemma, partOfSpeech, gender, plurals, source, status. A verified noun without gender exists only in the plural (_die Leute_), one without plurals has none (_das Obst_). Unclear dictionary rows are `UNVERIFIED`.
 - `UserWord`: lexiconEntryId, topic, step, ownSentence
 - `Card`: type (`ARTIKEL`, `BEDEUTUNG`, `GRAMMATIK`), FSRS state, dueAt
 - `ReviewLog`: cardId, rating, durationMs, reviewedAt (append-only)
@@ -65,7 +65,7 @@ All ids are UUIDs, all times are `timestamptz` in UTC. Learner tables have `user
 - `DailyPlan`: date, minutes, items
 - `AiCall`: purpose, model, promptVersion, tokens, costMicros, status (no essay text)
 
-Indexes from day one: `Card(userId, dueAt)`, `Attempt(userId, answeredAt)`, `Mistake(userId, category, createdAt)`, unique `LexiconEntry(lemma, partOfSpeech, gender)`. Gender is part of that key because of words like _der See / die See_.
+Indexes from day one: `Card(userId, dueAt)`, `Attempt(userId, answeredAt)`, `Mistake(userId, category, createdAt)`, unique `LexiconEntry(lemma, partOfSpeech, gender, plurals)`. Gender and plurals are part of that key because of words like _der See / die See_ and _die Bank, Bänke / die Bank, Banken_.
 
 ## Writing flow
 
@@ -94,7 +94,7 @@ A pure domain function. `Sicher` = at least 85% correct in the last 20 attempts,
 
 ## Lexicon data
 
-Seed nouns from the `german-nouns` dataset, compiled from Wiktionary (CC BY-SA 4.0). Credit it on the `Impressum/Quellen` page and in the repo, and keep the same licence for the derived data. CEFR level and topic do not come with it. AI may suggest them, marked as estimated.
+Seed nouns from the `german-nouns` dataset, compiled from Wiktionary (CC BY-SA 4.0). It is credited on the `Quellen` page and in `NOTICE.md`, and the derived data keeps the same licence. `pnpm db:seed` downloads a fixed commit and checks its hash, so the file is not in the repo. CEFR level and topic do not come with it. AI may suggest them, marked as estimated.
 
 ## Errors
 

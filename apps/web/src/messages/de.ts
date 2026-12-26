@@ -41,6 +41,14 @@ export const de = {
     intro: 'Hier lernst du Deutsch, jeden Tag ein bisschen.',
     empty: 'Noch gibt es keine Übungen. Bald kannst du hier Wörter lernen.',
   },
+  sources: {
+    title: 'Quellen',
+    intro: 'Artikel und Plural der Nomen kommen aus einem Wörterbuch.',
+    data: 'Daten',
+    authors: 'von Gregor Weichbrodt. Die Daten kommen aus dem deutschen Wiktionary.',
+    licence: 'Lizenz',
+    changes: 'Wir benutzen nur einen Teil der Daten: einzelne Nomen mit Artikel und Plural.',
+  },
   notFound: {
     title: 'Diese Seite gibt es nicht',
     text: 'Vielleicht ist die Adresse falsch.',

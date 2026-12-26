@@ -7,6 +7,7 @@ export const RECOVERY_CODES = {
   firstDevice: 'CCCC-CCCC-CCCC-CCCC',
   secondDevice: 'DDDD-DDDD-DDDD-DDDD',
   ended: 'EEEE-EEEE-EEEE-EEEE',
+  sources: 'FFFF-FFFF-FFFF-FFFF',
 } as const;
 
 export const OWNER = { email: 'lernende@example.org', password: 'grüner Apfelbaum 7' };
