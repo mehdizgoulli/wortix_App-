@@ -42,6 +42,32 @@ test('a wrong login shows one German message and keeps the email', async ({ page
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 
+test('empty and wrong fields show a German message that belongs to the field', async ({ page }) => {
+  await page.goto('/anmelden');
+  const email = page.getByLabel('E-Mail');
+  const password = page.getByLabel('Passwort');
+  const code = page.getByLabel('Code');
+  const submit = page.getByRole('button', { name: 'Anmelden' });
+
+  await submit.click();
+
+  for (const field of [email, password, code]) {
+    await expect(field).toHaveAccessibleDescription(/Bitte füll dieses Feld aus/);
+    await expect(field).toHaveAttribute('aria-invalid', 'true');
+  }
+  await expect(email).toBeFocused();
+  await expect(code).toHaveAccessibleDescription(/Sechs Zahlen aus deiner App/);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+  await email.fill('lernende');
+  await password.fill('falsches Passwort');
+  await expect(password).toHaveAccessibleDescription('');
+  await submit.click();
+
+  await expect(email).toHaveAccessibleDescription(/ganze E-Mail-Adresse/);
+  await expect(email).toBeFocused();
+});
+
 test('"log out everywhere" also ends the session in another browser', async ({ page, browser }) => {
   const otherBrowser = await browser.newContext();
   const otherPage = await otherBrowser.newPage();

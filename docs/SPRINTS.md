@@ -4,18 +4,18 @@ Each sprint ends with something that works and is tested. From Sprint 3 on it is
 
 Roles: **BE** backend, **FE** frontend, **QA** quality, **OPS** devops, **SEC** security, **DID** German content.
 
-| Sprint | Result                              | Status      |
-| ------ | ----------------------------------- | ----------- |
-| 0      | Repo, tooling and CI work           | done        |
-| 1      | Secure login, on my computer        | in progress |
-| 2      | Words and articles usable every day | todo        |
-| 3      | Go online                           | todo        |
-| 4      | Grammar A1 and A2 with exercises    | todo        |
-| 5      | Writing with correction             | todo        |
-| 6      | Daily plan and dashboard            | todo        |
-| 7      | Reading and listening               | todo        |
-| 8      | Grammar B1 and B2, speaking         | todo        |
-| 9      | C1 and C2, hardening                | todo        |
+| Sprint | Result                              | Status |
+| ------ | ----------------------------------- | ------ |
+| 0      | Repo, tooling and CI work           | done   |
+| 1      | Secure login, on my computer        | done   |
+| 2      | Words and articles usable every day | todo   |
+| 3      | Go online                           | todo   |
+| 4      | Grammar A1 and A2 with exercises    | todo   |
+| 5      | Writing with correction             | todo   |
+| 6      | Daily plan and dashboard            | todo   |
+| 7      | Reading and listening               | todo   |
+| 8      | Grammar B1 and B2, speaking         | todo   |
+| 9      | C1 and C2, hardening                | todo   |
 
 The app is useful from the end of Sprint 2. Start using it then.
 

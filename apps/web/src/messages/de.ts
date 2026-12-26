@@ -8,6 +8,10 @@ export const de = {
     label: 'Farben',
     options: { system: 'Automatisch', light: 'Hell', dark: 'Dunkel' },
   },
+  field: {
+    missing: 'Bitte füll dieses Feld aus.',
+    invalidEmail: 'Schreib bitte eine ganze E-Mail-Adresse, zum Beispiel name@beispiel.de.',
+  },
   login: {
     title: 'Anmelden',
     email: 'E-Mail',
