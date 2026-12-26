@@ -37,7 +37,7 @@ One branch and one pull request per story, in this order:
 
 Stories 3 to 6 each add their own tests to CI, and each new job becomes a required check.
 
-- `ENCRYPTION_KEY` becomes a required variable in Sprint 1, the OpenAI variables in Sprint 2.
+- `ENCRYPTION_KEY` becomes a required variable in Sprint 1. The OpenAI variables stay optional.
 - `pnpm db:seed` has nothing to seed until Sprint 2.
 - The image scan with Trivy starts in Sprint 3, with the first Docker images.
 
@@ -63,7 +63,7 @@ Runs only on the owner's computer.
 
 First version: about 100 words, 12 new words per day. Topics: daily life, appointments, bank, friends, work.
 
-One branch and one pull request per story, in this order. Stories 1 to 4 are approved. The others need a new go-ahead.
+One branch and one pull request per story, in this order. Stories 1 to 4 are approved. After story 4 there is a break: the owner learns with the app for a few days. The others need a new go-ahead.
 
 - [ ] 1. BE: lexicon import from the dictionary data, repeatable without duplicates, with source credit
 - [ ] 2. DID: about 100 words with level, topic, simple German definition and example
@@ -77,10 +77,13 @@ One branch and one pull request per story, in this order. Stories 1 to 4 are app
   - Audio with the browser's German voice. Without one, the button is hidden.
   - A button `Fehler melden` on each word
 - [ ] 5. BE: `ai` module with schema validation, monthly budget and cost log. SEC: AI key only on the server, budget stop tested
+  - The app also starts without an OpenAI key. Then only the AI functions are off, with a clear German message.
+  - The key is never read by hand, printed or logged.
 - [ ] 6. BE and FE: learning step 4, an own sentence checked by AI
 - [ ] 7. BE and FE: word list with search, add own word, number of new words per day
 - [ ] 8. FE: speed round
 - [ ] 9. DID: more words, up to the first 1,000
+- [ ] 10. BE and DID: nouns with adjective endings, such as _der Bekannte / ein Bekannter_ and _der Angestellte / ein Angestellter_. The import leaves them out until the app can teach both forms.
 
 Each story brings its own tests. QA must cover scheduling, unverified nouns and words with two genders.
 
