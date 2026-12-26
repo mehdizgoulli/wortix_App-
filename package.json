@@ -1,0 +1,28 @@
+{
+  "name": "wortix",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^24.15.0",
+      "onFail": "download"
+    }
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "check": "pnpm format:check && turbo run lint typecheck test"
+  },
+  "prettier": "@wortix/config/prettier",
+  "devDependencies": {
+    "@wortix/config": "workspace:*",
+    "prettier": "catalog:",
+    "turbo": "catalog:"
+  }
+}

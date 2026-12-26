@@ -12,20 +12,20 @@ A modular monolith. Web and API share one origin, so cookies stay strict and no 
 
 ## API modules
 
-| Module | Responsibility |
-|---|---|
-| `auth` | Login, sessions, TOTP |
-| `lexicon` | Verified words: gender, plural, forms, level |
-| `vocabulary` | Learner's words, cards, daily new words |
-| `review` | FSRS scheduling, due queue |
-| `grammar` | Curriculum, topic status, mastery |
-| `exercises` | Generate, validate, serve and grade |
-| `writing` | Themes, submissions, marking, review |
-| `reading`, `listening` | Texts, questions, audio |
-| `mistakes` | Error log and practice from errors |
-| `planning` | Daily session |
-| `dashboard` | Read-only statistics |
-| `ai` | The only place that talks to OpenAI |
+| Module                 | Responsibility                               |
+| ---------------------- | -------------------------------------------- |
+| `auth`                 | Login, sessions, TOTP                        |
+| `lexicon`              | Verified words: gender, plural, forms, level |
+| `vocabulary`           | Learner's words, cards, daily new words      |
+| `review`               | FSRS scheduling, due queue                   |
+| `grammar`              | Curriculum, topic status, mastery            |
+| `exercises`            | Generate, validate, serve and grade          |
+| `writing`              | Themes, submissions, marking, review         |
+| `reading`, `listening` | Texts, questions, audio                      |
+| `mistakes`             | Error log and practice from errors           |
+| `planning`             | Daily session                                |
+| `dashboard`            | Read-only statistics                         |
+| `ai`                   | The only place that talks to OpenAI          |
 
 Modules use each other only through exported services, never through another module's tables.
 
@@ -61,7 +61,7 @@ All ids are UUIDs, all times are `timestamptz` in UTC. Learner tables have `user
 - `DailyPlan`: date, minutes, items
 - `AiCall`: purpose, model, promptVersion, tokens, costMicros, status (no essay text)
 
-Indexes from day one: `Card(userId, dueAt)`, `Attempt(userId, answeredAt)`, `Mistake(userId, category, createdAt)`, unique `LexiconEntry(lemma, partOfSpeech, gender)`. Gender is part of that key because of words like *der See / die See*.
+Indexes from day one: `Card(userId, dueAt)`, `Attempt(userId, answeredAt)`, `Mistake(userId, category, createdAt)`, unique `LexiconEntry(lemma, partOfSpeech, gender)`. Gender is part of that key because of words like _der See / die See_.
 
 ## Writing flow
 

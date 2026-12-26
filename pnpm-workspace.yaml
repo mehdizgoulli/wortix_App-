@@ -1,0 +1,24 @@
+packages:
+  - apps/*
+  - packages/*
+
+catalog:
+  '@eslint/js': 9.39.5
+  eslint: 9.39.5
+  eslint-config-prettier: 10.2.0
+  prettier: 3.10.3
+  turbo: 2.11.17
+  typescript: 6.0.3
+  typescript-eslint: 8.77.0
+  vitest: 5.1.2
+  zod: 4.6.7
+
+engineStrict: true
+
+# Three days in minutes, so freshly hijacked releases are not installed.
+minimumReleaseAge: 4320
+minimumReleaseAgeStrict: true
+
+# Install scripts are blocked unless the package is listed here with `true`.
+strictDepBuilds: true
+allowBuilds: {}

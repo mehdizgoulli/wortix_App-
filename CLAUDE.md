@@ -6,6 +6,7 @@ It teaches words with their articles, grammar, writing, reading and listening, a
 **Core loop:** every mistake the learner makes becomes tomorrow's exercise.
 
 Read before working:
+
 - `docs/PRODUCT.md`: features and learning method
 - `docs/ARCHITECTURE.md`: structure, data model, key flows
 - `docs/SPRINTS.md`: the plan. Work on one sprint at a time.
@@ -23,27 +24,36 @@ Code, comments, commits and docs are in English. Text the learner sees is in Ger
 
 ## Stack
 
-| Part | Choice |
-|---|---|
-| Monorepo | pnpm workspaces + Turborepo |
-| Runtime | Node 24 LTS (24.15 or later) |
-| Language | TypeScript 6.0, `strict` |
-| Web | Next.js 16 (App Router), React 19, Tailwind CSS 4 |
-| API | NestJS 12, REST under `/api/v1`, OpenAPI |
-| Database | PostgreSQL 18, Prisma 7 |
-| Validation | Zod 4, schemas shared in `packages/contracts` |
-| Jobs | pg-boss (runs on Postgres, so no Redis) |
-| Spaced repetition | `ts-fsrs` |
-| AI | OpenAI API, called only from the API app |
-| Tests | Vitest, Testcontainers, Playwright |
-| Delivery | Docker, GitHub Actions, Caddy on a VPS |
+| Part              | Choice                                            |
+| ----------------- | ------------------------------------------------- |
+| Monorepo          | pnpm workspaces + Turborepo                       |
+| Runtime           | Node 24 LTS (24.15 or later), pinned through pnpm |
+| Language          | TypeScript 6.0, `strict`                          |
+| Web               | Next.js 16 (App Router), React 19, Tailwind CSS 4 |
+| API               | NestJS 12, REST under `/api/v1`, OpenAPI          |
+| Database          | PostgreSQL 18, Prisma 7                           |
+| Validation        | Zod 4, schemas shared in `packages/contracts`     |
+| Jobs              | pg-boss (runs on Postgres, so no Redis)           |
+| Spaced repetition | `ts-fsrs`                                         |
+| AI                | OpenAI API, called only from the API app          |
+| Tests             | Vitest, Testcontainers, Playwright                |
+| Delivery          | Docker, GitHub Actions, Caddy on a VPS            |
 
 Version limits, checked December 2026. Re-check before upgrading:
+
 - **TypeScript stays on 6.0.x.** `typescript-eslint` 8 does not support 6.1 or later.
 - **ESLint stays on 9.x.** `eslint-config-next` 16 pulls in plugins that do not support ESLint 10. ESLint 9 no longer gets updates, so move to 10 as soon as that changes.
 - **`prisma` and `@prisma/client` stay on the same 7.x version.** The CLI's latest is 8 while the client's latest is 7.
 - **No `nestjs-zod`.** It does not support NestJS 12. Use our own `ZodValidationPipe`.
 - **Node 24 is the minimum.** `ts-fsrs` 6 requires it.
+
+How versions are pinned:
+
+- **Node:** `devEngines.runtime` in the root `package.json`. `pnpm install` downloads it, the lockfile holds the exact version, and pnpm scripts use it. No system upgrade is needed. Check with `pnpm exec node -v`.
+- **pnpm:** `packageManager` in the root `package.json`.
+- **Shared tools:** the `catalog` in `pnpm-workspace.yaml`. Packages refer to it with `catalog:`.
+- **Install scripts** are blocked. Allow one only through `allowBuilds` in `pnpm-workspace.yaml`, with a reason in the PR.
+- **New releases** are installed only after three days (`minimumReleaseAge`).
 
 ## Structure
 
@@ -63,7 +73,7 @@ infra/            Dockerfiles, compose files, Caddyfile, backup scripts
 
 ```bash
 pnpm install
-docker compose -f infra/compose.dev.yml up -d   # Postgres
+docker compose -f infra/compose.dev.yml up -d   # Postgres on localhost:5433
 pnpm db:migrate        # apply migrations
 pnpm db:seed           # lexicon + grammar curriculum
 pnpm dev               # web :3000, api :4000
@@ -75,7 +85,7 @@ pnpm test:e2e
 ## Code rules
 
 - Small functions, clear names, early returns. If a name needs a comment, choose a better name.
-- Comments explain *why*, not *what*.
+- Comments explain _why_, not _what_.
 - No `any`, no `@ts-ignore`, no non-null `!`. Parse unknown data with Zod.
 - Dependencies point inward: `controller → service → domain`. Domain code imports no NestJS, Prisma or OpenAI.
 - Put pure logic (grading, mastery, scheduling) in domain functions so it is easy to test.
@@ -97,19 +107,20 @@ pnpm test:e2e
 - Conventional Commits: `feat(words): add article drill`.
 - One pull request per story, under about 400 changed lines when possible.
 - CI must be green before merge. Squash merge.
+- The repository is public. Never commit real learner texts. Test data is invented.
 
 ## Skills
 
-| Skill | Use it for |
-|---|---|
-| `/sprint <n>` | Plan and run a sprint, story by story |
-| `backend` | NestJS modules, Prisma, API |
-| `frontend` | Next.js pages, components, design |
-| `qa` | Test strategy and writing tests |
-| `devops` | Docker, CI/CD, deploy, backups |
-| `security-check` | Any auth, input, AI or infra change, and before every merge |
-| `ai-tutor` | Prompts, AI output schemas, cost control |
-| `deutsch-didaktik` | Exercises, words, grammar, German text |
+| Skill              | Use it for                                                  |
+| ------------------ | ----------------------------------------------------------- |
+| `/sprint <n>`      | Plan and run a sprint, story by story                       |
+| `backend`          | NestJS modules, Prisma, API                                 |
+| `frontend`         | Next.js pages, components, design                           |
+| `qa`               | Test strategy and writing tests                             |
+| `devops`           | Docker, CI/CD, deploy, backups                              |
+| `security-check`   | Any auth, input, AI or infra change, and before every merge |
+| `ai-tutor`         | Prompts, AI output schemas, cost control                    |
+| `deutsch-didaktik` | Exercises, words, grammar, German text                      |
 
 ## Definition of done
 

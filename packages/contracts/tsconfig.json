@@ -1,0 +1,4 @@
+{
+  "extends": "@wortix/config/typescript/base.json",
+  "include": ["src"]
+}
