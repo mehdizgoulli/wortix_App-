@@ -17,8 +17,18 @@ catalog:
 engineStrict: true
 
 # Three days in minutes, so freshly hijacked releases are not installed.
-minimumReleaseAge: 4320
+# The scanner asks for seven. Three is our balance between that risk and quick security fixes.
+minimumReleaseAge: 4320 # nosemgrep: package_managers.pnpm.pnpm-missing-minimum-release-age.pnpm-minimum-release-age
 minimumReleaseAgeStrict: true
+
+# Refuse a release that was published with weaker proof of origin than earlier ones.
+trustPolicy: no-downgrade
+# Checked by hand in December 2026: official publisher, matching GitHub release, no advisory.
+trustPolicyExclude:
+  - eslint-import-resolver-typescript@3.10.1
+  - prisma@7.10.1
+# Refuse indirect dependencies that come from git or a plain URL.
+blockExoticSubdeps: true
 
 # Install scripts are blocked unless the package is listed here with `true`.
 strictDepBuilds: true

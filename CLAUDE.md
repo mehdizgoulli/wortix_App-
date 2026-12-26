@@ -54,6 +54,7 @@ How versions are pinned:
 - **Shared tools:** the `catalog` in `pnpm-workspace.yaml`. Packages refer to it with `catalog:`.
 - **Install scripts** are blocked. Allow one only through `allowBuilds` in `pnpm-workspace.yaml`, with a reason in the PR.
 - **New releases** are installed only after three days (`minimumReleaseAge`).
+- **Weaker proof of origin** than earlier versions blocks a package (`trustPolicy`). Allow an exact version only after checking who published it and what changed.
 
 ## Structure
 

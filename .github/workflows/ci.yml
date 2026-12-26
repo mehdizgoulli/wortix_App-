@@ -34,6 +34,20 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
 
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          install: false
+          cache: true
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+
   unit-tests:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -76,6 +90,25 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @wortix/web exec playwright install --with-deps chromium
       - run: pnpm test:e2e
+
+  code-scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SEMGREP_IMAGE: semgrep/semgrep@sha256:2408c330d17e5454690bb878ecbe48161ca20dca131c763128f0dc4b01e27d40 # v1.189.0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          install: false
+      - run: pnpm audit --audit-level high
+      - run: >
+          docker run --rm -v "$PWD:/src:ro" -w /src "$SEMGREP_IMAGE"
+          semgrep scan --error --metrics off
+          --config p/default --config p/typescript --config p/react --config p/nodejs
+          --config p/github-actions --config p/secrets
 
   secret-scan:
     runs-on: ubuntu-24.04

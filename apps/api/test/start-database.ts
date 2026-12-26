@@ -1,14 +1,21 @@
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { PostgreSqlContainer } from '@testcontainers/postgresql';
 
-// Keep in step with infra/compose.dev.yml.
-const POSTGRES_IMAGE =
-  'postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5';
 const PASSWORD = 'test-only';
-const initScript = resolve(import.meta.dirname, '../../../infra/postgres/init-roles.sh');
+const infraDir = resolve(import.meta.dirname, '../../../infra');
+const initScript = resolve(infraDir, 'postgres/init-roles.sh');
+
+/** Tests use the same Postgres as development, so an update changes both. */
+function readPostgresImage(): string {
+  const compose = readFileSync(resolve(infraDir, 'compose.dev.yml'), 'utf8');
+  const image = /image: (postgres:\S+)/.exec(compose)?.[1];
+  if (!image) throw new Error('No Postgres image in infra/compose.dev.yml');
+  return image;
+}
 
 export async function startDatabase() {
-  const container = await new PostgreSqlContainer(POSTGRES_IMAGE)
+  const container = await new PostgreSqlContainer(readPostgresImage())
     .withDatabase('wortix')
     .withEnvironment({ MIGRATOR_PASSWORD: PASSWORD, APP_PASSWORD: PASSWORD })
     .withCopyFilesToContainer([

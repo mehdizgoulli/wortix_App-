@@ -33,7 +33,7 @@ One branch and one pull request per story, in this order:
 - [x] 4. BE: `apps/api`: NestJS app with health endpoints, Zod pipe, problem-details filter, structured logs, integration test with Testcontainers
 - [x] 5. FE: `apps/web`: Next.js app with German layout, design tokens, light and dark mode
 - [x] 6. QA: Playwright and axe with one real test
-- [ ] 7. OPS: what CI still misses: build, migration check, `pnpm audit`, Semgrep. Dependency updates automated.
+- [x] 7. OPS: what CI still misses: build, migration check, `pnpm audit`, Semgrep. Dependency updates automated.
 
 Stories 3 to 6 each add their own tests to CI, and each new job becomes a required check.
 
