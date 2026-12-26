@@ -71,7 +71,7 @@ One branch and one pull request per story, in this order. Stories 1 to 4 are app
   - Articles and plurals come only from the dictionary data.
   - A separate reviewer agent, which has not seen how the texts were written, checks the German, the level, a second possible answer, and whether the definition fits. A word in doubt is removed.
 - [x] 3. BE: FSRS review with separate cards for article and meaning, daily new words, reported words are not taught until they are checked
-- [ ] 4. FE: learning steps 1 to 3 and reviews
+- [x] 4. FE: learning steps 1 to 3 and reviews
   - Colours with text, full keyboard control (1/2/3 for der/die/das)
   - The article question hides plural, example and phrase until the answer, because they can give away the gender. Then everything is shown together.
   - A second word that also fits the definition is accepted, and the expected word is always shown too.

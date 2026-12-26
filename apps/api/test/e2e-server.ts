@@ -1,5 +1,5 @@
 // Run by Playwright with plain Node, so it imports only files without decorators, as `.ts`.
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { resolve } from 'node:path';
 import { Client } from 'pg';
 import { hashPassword } from '../src/auth/password-hash.ts';
@@ -10,9 +10,27 @@ const PASSWORD = 'grüner Apfelbaum 7';
 const ACCOUNTS = [
   { email: 'lernende@example.org', codeLetters: ['A', 'B', 'E', 'F'] },
   { email: 'andere@example.org', codeLetters: ['C', 'D'] },
+  { email: 'lernen@example.org', codeLetters: ['G'] },
+  { email: 'wiederholen@example.org', codeLetters: ['H'] },
+  { email: 'melden@example.org', codeLetters: ['I'] },
 ];
 
 const database = await startMigratedDatabase();
+const env = {
+  ...process.env,
+  NODE_ENV: 'test',
+  DATABASE_URL: database.appUrl,
+  ENCRYPTION_KEY: Buffer.alloc(32, 'test').toString('base64'),
+};
+const nounsFile = resolve(import.meta.dirname, 'fixtures/nouns.csv');
+execFileSync(
+  process.execPath,
+  [resolve(import.meta.dirname, '../dist/cli/db-seed.js'), nounsFile],
+  {
+    stdio: 'inherit',
+    env,
+  },
+);
 
 const client = new Client({ connectionString: database.appUrl });
 await client.connect();
@@ -30,16 +48,17 @@ for (const { email, codeLetters } of ACCOUNTS) {
     );
   }
 }
+await client.query(
+  `INSERT INTO "Card" (id, "userId", "wordId", type, stability, difficulty, reps, lapses, "lastReviewedAt", "dueAt")
+   SELECT uuidv7(), "User".id, "Word".id, type, 2.3, 2.1, 1, 0, now() - interval '4 days', now() - interval '1 day'
+   FROM "User", "Word", unnest(enum_range(NULL::"CardType")) AS type
+   WHERE "User".email = 'wiederholen@example.org' AND "Word".phrase = 'einen Kollegen fragen'`,
+);
 await client.end();
 
 const api = spawn(process.execPath, [resolve(import.meta.dirname, '../dist/main.js')], {
   stdio: 'inherit',
-  env: {
-    ...process.env,
-    NODE_ENV: 'test',
-    DATABASE_URL: database.appUrl,
-    ENCRYPTION_KEY: Buffer.alloc(32, 'test').toString('base64'),
-  },
+  env,
 });
 
 const stop = async () => {

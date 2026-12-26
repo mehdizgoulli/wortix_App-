@@ -22,8 +22,15 @@ export async function toApiError(response: Response): Promise<ApiError> {
   );
 }
 
+type ApiPath = `/${string}`;
+
+/** What a schema from `@wortix/contracts` can do. */
+export interface Schema<T> {
+  parse(value: unknown): T;
+}
+
 /** For the browser. The session cookie goes along by itself. */
-export async function postToApi(path: `/${string}`, body?: unknown): Promise<void> {
+async function post(path: ApiPath, body: unknown): Promise<Response> {
   const response = await fetch(`/api/v1${path}`, {
     method: 'POST',
     ...(body === undefined
@@ -31,4 +38,17 @@ export async function postToApi(path: `/${string}`, body?: unknown): Promise<voi
       : { headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }),
   });
   if (!response.ok) throw await toApiError(response);
+  return response;
+}
+
+export async function postToApi(path: ApiPath, body?: unknown): Promise<void> {
+  await post(path, body);
+}
+
+export async function postForResult<T>(
+  path: ApiPath,
+  schema: Schema<T>,
+  body?: unknown,
+): Promise<T> {
+  return schema.parse(await (await post(path, body)).json());
 }
