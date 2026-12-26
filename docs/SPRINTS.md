@@ -26,7 +26,7 @@ One branch and one pull request per story, in this order:
 
 - [x] 1. OPS: pnpm and Turborepo monorepo with `packages/contracts` and `packages/config`, Node pinned through pnpm, git history scanned with gitleaks
 - [x] 2. OPS: basic CI with install, format, lint, typecheck, unit tests and gitleaks. `main` protected as soon as it is green: pull request required, 0 approvals, also for admins.
-- [ ] 3. OPS: Postgres on port 5433 through Docker Compose, `.env.example`, startup fails with a clear message if a variable is missing
+- [x] 3. OPS: Postgres on port 5433 through Docker Compose, `.env.example`, startup fails with a clear message if a variable is missing
 - [ ] 4. BE: `apps/api`: NestJS app with health endpoints, Zod pipe, problem-details filter, structured logs, integration test with Testcontainers
 - [ ] 5. FE: `apps/web`: Next.js app with German layout, design tokens, light and dark mode
 - [ ] 6. QA: Playwright and axe with one real test
@@ -42,6 +42,7 @@ Stories 3 to 6 each add their own tests to CI, and each new job becomes a requir
 
 ## Sprint 1: Login and first deploy
 
+- [ ] SEC: with the first migration, the app database user loses write access to `_prisma_migrations`
 - [ ] BE: owner account created by a command that asks for the password. There is no sign-up endpoint.
 - [ ] BE: login with Argon2id, server-side sessions, logout, "log out everywhere"
 - [ ] BE: TOTP second factor with recovery codes

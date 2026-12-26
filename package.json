@@ -17,6 +17,9 @@
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
+    "test:integration": "turbo run test:integration",
+    "db:migrate": "pnpm --filter @wortix/api db:migrate",
+    "db:seed": "echo 'Nothing to seed until Sprint 2.'",
     "check": "pnpm format:check && turbo run lint typecheck test"
   },
   "prettier": "@wortix/config/prettier",

@@ -4,6 +4,7 @@ packages:
 
 catalog:
   '@eslint/js': 9.39.5
+  '@types/node': ^24.19.0
   eslint: 9.39.5
   eslint-config-prettier: 10.2.0
   prettier: 3.10.3
@@ -21,4 +22,17 @@ minimumReleaseAgeStrict: true
 
 # Install scripts are blocked unless the package is listed here with `true`.
 strictDepBuilds: true
-allowBuilds: {}
+allowBuilds:
+  # Downloads the engine that `prisma migrate` runs.
+  '@prisma/engines': true
+  # Not needed: version checks and optional native speed-ups.
+  cpu-features: false
+  prisma: false
+  protobufjs: false
+  ssh2: false
+
+# Security fixes inside the Prisma CLI. Remove when Prisma ships them itself:
+# GHSA-7589-6fvf-x4pw (effect) and GHSA-f763-mv98-7rv9 (mysql2).
+overrides:
+  effect@<=3.22.0: ^3.22.1
+  mysql2@<=3.24.6: ^3.25.0

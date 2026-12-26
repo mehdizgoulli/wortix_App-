@@ -1,0 +1,27 @@
+name: wortix-dev
+
+# Development only. The passwords match .env.example and the port is open on this computer only.
+services:
+  postgres:
+    image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+    environment:
+      POSTGRES_DB: wortix
+      POSTGRES_PASSWORD: change-me
+      MIGRATOR_PASSWORD: change-me
+      APP_PASSWORD: change-me
+    ports:
+      - 127.0.0.1:5433:5432
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ./postgres/init-roles.sh:/docker-entrypoint-initdb.d/init-roles.sh:ro
+    healthcheck:
+      # TCP on purpose: during first setup the server listens on its socket only.
+      test: [CMD, pg_isready, --host=127.0.0.1, --username=postgres, --dbname=wortix]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  postgres-data:
