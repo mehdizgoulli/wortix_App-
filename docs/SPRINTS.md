@@ -52,7 +52,7 @@ Runs only on the owner's computer.
 - [x] BE: login with Argon2id, server-side sessions, logout, "log out everywhere"
 - [x] BE: TOTP second factor with recovery codes
 - [x] SEC: rate limit and slow-down on login, same error for wrong email and wrong password
-- [ ] SEC: security headers, CSP
+- [x] SEC: security headers, CSP
 - [x] FE: login page and protected app shell
 - [ ] OPS: one simple command to back up the local database and one to restore it, tested once
 - [ ] QA: tests for access without login, expired session, revoked session, CSRF
@@ -78,7 +78,7 @@ Start only when Sprint 1 is finished and `security-check` has no open high-risk 
 
 - [ ] SEC: full `security-check` before the first deploy, result written down
 - [ ] OPS: Docker images, scanned with Trivy in CI
-- [ ] OPS: Caddy with HTTPS, only ports 80 and 443 public
+- [ ] OPS: Caddy with HTTPS and HSTS, `/api` straight to the API, real client address for the login limits, only ports 80 and 443 public
 - [ ] OPS: deploy after merge with manual approval, rollback
 - [ ] OPS: encrypted daily backup of the server database, one restore tested
 

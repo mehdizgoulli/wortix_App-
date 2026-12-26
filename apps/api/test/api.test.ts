@@ -66,6 +66,20 @@ describe('api', () => {
     expect(healthSchema.parse(await response.json())).toEqual({ status: 'ok' });
   });
 
+  it.each(['/health/live', '/api/v1/auth/me', '/api/v1/unknown'])(
+    'sends security headers with %s',
+    async (path) => {
+      const { headers } = await fetch(baseUrl + path);
+
+      expect(Object.fromEntries(headers)).toMatchObject({
+        'cache-control': 'no-store',
+        'content-security-policy': "default-src 'none'; frame-ancestors 'none'",
+        'x-content-type-options': 'nosniff',
+      });
+      expect(headers.has('x-powered-by')).toBe(false);
+    },
+  );
+
   it('does not serve health under the public prefix', async () => {
     await expectProblem(await fetch(`${baseUrl}/api/v1/health/live`), 404, 'NOT_FOUND');
   });

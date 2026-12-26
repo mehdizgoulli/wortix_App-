@@ -5,6 +5,7 @@ import { Logger } from 'nestjs-pino';
 import { destination, type DestinationStream } from 'pino';
 import { AppModule } from './app.module.js';
 import { ProblemDetailsFilter } from './common/problem-details.filter.js';
+import { securityHeaders } from './common/security-headers.js';
 import type { Env } from './config/env.js';
 
 interface CreateAppOptions {
@@ -27,6 +28,7 @@ export async function createApp(
   app.disable('x-powered-by');
   // Only a proxy on this computer may say who the client is. Other senders cannot fake it.
   app.set('trust proxy', 'loopback');
+  app.use(securityHeaders);
   app.setGlobalPrefix('api/v1', { exclude: ['health/live', 'health/ready'] });
   app.useGlobalFilters(new ProblemDetailsFilter());
   app.enableShutdownHooks();
