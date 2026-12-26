@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState, type InvalidEvent } from 'react';
+import { useId, useState, type InvalidEvent, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
 import { de } from '../../messages/de';
 
@@ -10,12 +10,14 @@ interface TextFieldProps {
   name: string;
   type: 'text' | 'email' | 'password';
   autoComplete: string;
+  autoFocus?: boolean;
+  inputRef?: RefObject<HTMLInputElement | null>;
 }
 
 const messageFor = ({ valueMissing }: ValidityState): string =>
   valueMissing ? de.field.missing : de.field.invalidEmail;
 
-export function TextField({ label, hint, ...input }: TextFieldProps) {
+export function TextField({ label, hint, inputRef, ...input }: TextFieldProps) {
   const id = useId();
   const [error, setError] = useState<string>();
   const hintId = `${id}-hint`;
@@ -40,6 +42,7 @@ export function TextField({ label, hint, ...input }: TextFieldProps) {
       </label>
       <input
         {...input}
+        ref={inputRef}
         id={id}
         required
         onInvalid={showGermanMessage}
