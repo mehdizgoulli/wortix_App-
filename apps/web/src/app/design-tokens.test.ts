@@ -4,9 +4,14 @@ import { describe, expect, it } from 'vitest';
 
 const css = readFileSync(resolve(import.meta.dirname, 'globals.css'), 'utf8');
 
+const tokens = new Map(
+  [...css.matchAll(/--color-([\w-]+): light-dark\((#\w{6}), (#\w{6})\)/g)].map(
+    ([, name, light, dark]) => [name, { light, dark }],
+  ),
+);
+
 const colorOf = (token: string, mode: 'light' | 'dark'): string => {
-  const match = new RegExp(`--color-${token}: light-dark\\((#\\w{6}), (#\\w{6})\\)`).exec(css);
-  const color = match?.[mode === 'light' ? 1 : 2];
+  const color = tokens.get(token)?.[mode];
   if (!color) throw new Error(`Token ${token} not found`);
   return color;
 };

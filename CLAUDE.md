@@ -54,6 +54,7 @@ How versions are pinned:
 - **Shared tools:** the `catalog` in `pnpm-workspace.yaml`. Packages refer to it with `catalog:`.
 - **Install scripts** are blocked. Allow one only through `allowBuilds` in `pnpm-workspace.yaml`, with a reason in the PR.
 - **New releases** are installed only after three days (`minimumReleaseAge`).
+- **Weaker proof of origin** than earlier versions blocks a package (`trustPolicy`). Allow an exact version only after checking who published it and what changed.
 
 ## Structure
 
@@ -109,7 +110,7 @@ pnpm test:e2e          # starts the built web app on :3100 itself
 - `main` is protected. Branches: `feat/s2-article-drill`, `fix/...`, `chore/...`.
 - Conventional Commits: `feat(words): add article drill`.
 - One pull request per story, under about 400 changed lines when possible.
-- CI must be green before merge. Squash merge. Required checks: `quality`, `unit-tests`, `integration-tests`, `secret-scan`. A new CI job must be added to the `main` ruleset on GitHub.
+- CI must be green before merge. Squash merge. Required checks: `quality`, `build`, `unit-tests`, `integration-tests`, `e2e-tests`, `code-scan`, `secret-scan`. A new CI job must be added to the `main` ruleset on GitHub.
 - The repository is public. Never commit real learner texts. Test data is invented.
 
 ## Skills

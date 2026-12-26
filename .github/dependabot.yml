@@ -1,0 +1,46 @@
+version: 2
+
+# Weekly, small updates in one pull request, each major version in its own.
+# The cooldown is longer than `minimumReleaseAge` in pnpm-workspace.yaml.
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly, day: monday, timezone: Europe/Berlin }
+    cooldown: { default-days: 7 }
+    commit-message: { prefix: chore, include: scope }
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    # Reasons are in CLAUDE.md under "Version limits".
+    ignore:
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      - dependency-name: eslint
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@eslint/js'
+        update-types: ['version-update:semver-major']
+      - dependency-name: prisma
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@prisma/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday, timezone: Europe/Berlin }
+    cooldown: { default-days: 7 }
+    commit-message: { prefix: ci }
+    groups:
+      actions:
+        update-types: [minor, patch]
+
+  - package-ecosystem: docker-compose
+    directory: /infra
+    schedule: { interval: weekly, day: monday, timezone: Europe/Berlin }
+    cooldown: { default-days: 7 }
+    commit-message: { prefix: chore, include: scope }
+    # A new major version of Postgres needs a data migration, so it is planned by hand.
+    ignore:
+      - dependency-name: postgres
+        update-types: ['version-update:semver-major']
