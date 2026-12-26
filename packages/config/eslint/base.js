@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint';
 /** @param {string} rootDir directory of the package that is linted */
 export const baseConfig = (rootDir) =>
   defineConfig(
-    globalIgnores(['dist/', '.next/', 'coverage/']),
+    globalIgnores(['dist/', 'src/generated/', '.next/', 'coverage/']),
     js.configs.recommended,
     {
       files: ['**/*.ts', '**/*.tsx'],
