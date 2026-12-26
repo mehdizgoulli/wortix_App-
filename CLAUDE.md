@@ -80,7 +80,8 @@ pnpm db:seed           # lexicon + grammar curriculum
 pnpm dev               # web :3000, api :4000
 pnpm check             # format, lint, typecheck, unit tests
 pnpm test:integration
-pnpm test:e2e
+pnpm --filter @wortix/web exec playwright install chromium   # browser for the E2E tests, first time only
+pnpm test:e2e          # starts the built web app on :3100 itself
 ```
 
 ## Code rules
