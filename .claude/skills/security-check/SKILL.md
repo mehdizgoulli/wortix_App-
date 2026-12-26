@@ -5,7 +5,7 @@ description: Security checklist for Wortix. Use for any change to login, session
 
 # Security check
 
-Go through the parts that the change touches. Report each finding with file, risk (high, medium, low), how it could be used and the fix. High-risk findings block the merge. Do not claim that something is safe if it was not checked.
+Go through the parts that the change touches. Report each finding with file, risk (high, medium, low), how it could be used and the fix. High-risk findings block the merge and any deploy. The app must not go online before the login sprint is finished. Do not claim that something is safe if it was not checked.
 
 ## Login and sessions
 - [ ] No sign-up endpoint. The owner is created only by the server command.

@@ -1,22 +1,25 @@
 # Sprints
 
-Each sprint ends with something that works, is tested and is deployed. Start a sprint with `/sprint <n>`. Do not start the next one while the current one has open criteria.
+Each sprint ends with something that works and is tested. From Sprint 3 on it is also deployed. Start a sprint with `/sprint <n>`. Do not start the next one while the current one has open criteria.
 
 Roles: **BE** backend, **FE** frontend, **QA** quality, **OPS** devops, **SEC** security, **DID** German content.
 
 | Sprint | Result                              | Status      |
 | ------ | ----------------------------------- | ----------- |
 | 0      | Repo, tooling and CI work           | in progress |
-| 1      | Secure login, live on the server    | todo        |
+| 1      | Secure login, on my computer        | todo        |
 | 2      | Words and articles usable every day | todo        |
-| 3      | Grammar A1 and A2 with exercises    | todo        |
-| 4      | Writing with correction             | todo        |
-| 5      | Daily plan and dashboard            | todo        |
-| 6      | Reading and listening               | todo        |
-| 7      | Grammar B1 and B2, speaking         | todo        |
-| 8      | C1 and C2, hardening                | todo        |
+| 3      | Go online                           | todo        |
+| 4      | Grammar A1 and A2 with exercises    | todo        |
+| 5      | Writing with correction             | todo        |
+| 6      | Daily plan and dashboard            | todo        |
+| 7      | Reading and listening               | todo        |
+| 8      | Grammar B1 and B2, speaking         | todo        |
+| 9      | C1 and C2, hardening                | todo        |
 
 The app is useful from the end of Sprint 2. Start using it then.
+
+**Rule: the app must not go online before Sprint 1 (login) is finished and `security-check` has no open high-risk finding.** Until Sprint 3 it runs only on the owner's computer.
 
 ---
 
@@ -36,11 +39,13 @@ Stories 3 to 6 each add their own tests to CI, and each new job becomes a requir
 
 - `ENCRYPTION_KEY` becomes a required variable in Sprint 1, the OpenAI variables in Sprint 2.
 - `pnpm db:seed` has nothing to seed until Sprint 2.
-- The image scan with Trivy starts in Sprint 1, with the first Docker images.
+- The image scan with Trivy starts in Sprint 3, with the first Docker images.
 
 **Done when:** a new clone runs with the commands in `CLAUDE.md`, and a pull request with a failing test cannot be merged.
 
-## Sprint 1: Login and first deploy
+## Sprint 1: Login
+
+Runs only on the owner's computer.
 
 - [ ] SEC: with the first migration, the app database user loses write access to `_prisma_migrations`
 - [ ] BE: owner account created by a command that asks for the password. There is no sign-up endpoint.
@@ -48,11 +53,10 @@ Stories 3 to 6 each add their own tests to CI, and each new job becomes a requir
 - [ ] BE: TOTP second factor with recovery codes
 - [ ] SEC: rate limit and slow-down on login, same error for wrong email and wrong password, security headers, CSP
 - [ ] FE: login page and protected app shell
-- [ ] OPS: Docker images, Caddy with HTTPS, deploy after merge with manual approval, rollback
-- [ ] OPS: encrypted daily database backup, one restore tested
+- [ ] OPS: one simple command to back up the local database and one to restore it, tested once
 - [ ] QA: tests for access without login, expired session, revoked session, CSRF
 
-**Done when:** the owner can log in on the live site, every other route returns 401 without a session, and a restore has worked.
+**Done when:** the owner can log in on their own computer, every other route except the health checks returns 401 without a session, and a local backup was restored once with all data.
 
 ## Sprint 2: Wörter und Artikel
 
@@ -67,7 +71,19 @@ Stories 3 to 6 each add their own tests to CI, and each new job becomes a requir
 
 **Done when:** 12 new words can be learned, they come back on the right day, and no noun appears without a verified article.
 
-## Sprint 3: Grammatik A1 and A2
+## Sprint 3: Go online
+
+Start only when Sprint 1 is finished and `security-check` has no open high-risk finding.
+
+- [ ] SEC: full `security-check` before the first deploy, result written down
+- [ ] OPS: Docker images, scanned with Trivy in CI
+- [ ] OPS: Caddy with HTTPS, only ports 80 and 443 public
+- [ ] OPS: deploy after merge with manual approval, rollback
+- [ ] OPS: encrypted daily backup of the server database, one restore tested
+
+**Done when:** the owner can log in on the live site over HTTPS, every other route returns 401 without a session, a rollback and a restore of the server backup have worked, and `security-check` has no open high-risk finding.
+
+## Sprint 4: Grammatik A1 and A2
 
 - [ ] DID: topics from `.claude/skills/deutsch-didaktik/references/grammatik-lehrplan.md`, with explanation and examples in simple German
 - [ ] BE: exercise generation with the full check pipeline, stock per topic
@@ -79,7 +95,7 @@ Stories 3 to 6 each add their own tests to CI, and each new job becomes a requir
 
 **Done when:** an A1 topic can go from `Neu` to `Sicher` only through exercises, and fewer than 2 in 50 checked exercises are wrong.
 
-## Sprint 4: Schreiben
+## Sprint 5: Schreiben
 
 - [ ] BE: submission states, AI job with retry, text never lost
 - [ ] BE: marking with server-side positions, solutions hidden until the learner has tried
@@ -91,7 +107,7 @@ Stories 3 to 6 each add their own tests to CI, and each new job becomes a requir
 
 **Done when:** a text goes through the whole flow, solutions are not in any response before the attempt, and the 20-text result is recorded.
 
-## Sprint 5: Heute and Übersicht
+## Sprint 6: Heute and Übersicht
 
 - [ ] BE: daily plan from available time, due reviews and weak points
 - [ ] BE: dashboard queries, fast with one year of data
@@ -101,7 +117,7 @@ Stories 3 to 6 each add their own tests to CI, and each new job becomes a requir
 
 **Done when:** opening the app shows what to do next in one click, and the dashboard loads in under 1 second with seeded data.
 
-## Sprint 6: Lesen and Hören
+## Sprint 7: Lesen and Hören
 
 - [ ] BE: texts built mostly from known words, with questions
 - [ ] BE: audio through text-to-speech, stored and reused
@@ -111,16 +127,16 @@ Stories 3 to 6 each add their own tests to CI, and each new job becomes a requir
 
 **Done when:** a new word can go from a text into the review queue, and a dictation is graded fairly.
 
-## Sprint 7: B1, B2 and Sprechen
+## Sprint 8: B1, B2 and Sprechen
 
 - [ ] DID: B1 and B2 topics and writing themes, including formal letters and opinions
 - [ ] BE and FE: record, transcribe, give feedback
 - [ ] SEC: microphone allowed only on that page, recordings deleted after transcription
-- [ ] QA: check of B1 and B2 exercise quality, as in Sprint 3
+- [ ] QA: check of B1 and B2 exercise quality, as in Sprint 4
 
 **Done when:** a two-minute spoken answer gets useful feedback, and recordings are gone afterwards.
 
-## Sprint 8: C1, C2 and hardening
+## Sprint 9: C1, C2 and hardening
 
 - [ ] DID: C1 and C2 topics
 - [ ] SEC: full review with the `security-check` skill against OWASP ASVS level 2
