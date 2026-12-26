@@ -17,6 +17,8 @@ function readPostgresImage(): string {
 export async function startDatabase() {
   const container = await new PostgreSqlContainer(readPostgresImage())
     .withDatabase('wortix')
+    // The same admin name as in development, because the backup scripts use it.
+    .withUsername('postgres')
     .withEnvironment({ MIGRATOR_PASSWORD: PASSWORD, APP_PASSWORD: PASSWORD })
     .withCopyFilesToContainer([
       { source: initScript, target: '/docker-entrypoint-initdb.d/init-roles.sh' },
@@ -27,6 +29,7 @@ export async function startDatabase() {
     `postgresql://${user}:${PASSWORD}@${container.getHost()}:${String(container.getPort())}/wortix`;
 
   return {
+    id: container.getId(),
     appUrl: urlFor('wortix_app'),
     migratorUrl: urlFor('wortix_migrator'),
     stop: () => container.stop(),

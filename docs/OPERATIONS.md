@@ -30,3 +30,21 @@ If the key is lost or changed:
 - Codes from the authenticator app stop working, because the server cannot read the TOTP secret any more.
 - Password, recovery codes and learning data are not affected.
 - To repair it, put a new key into `.env` and run `pnpm owner:reset`.
+
+## Backup
+
+The database must be running (`docker compose -f infra/compose.dev.yml up -d`).
+
+```bash
+pnpm db:backup                                      # save everything to ~/wortix-backups
+pnpm db:restore                                     # bring back the newest backup
+pnpm db:restore ~/wortix-backups/wortix-<date>.dump # bring back this one
+```
+
+- Only your user can read the folder and the files. They are **not encrypted**, so do not upload them anywhere.
+- They are on the same disk as the database. Copy one to an encrypted USB stick from time to time.
+- `db:restore` replaces all data. It asks first, saves the current data as `before-restore-...dump`, and changes nothing if a step fails.
+- After a restore you must log in again. Recovery codes that you used after the backup work again, so run `pnpm owner:reset` if someone else may know them.
+- Old files are never deleted for you.
+
+**`ENCRYPTION_KEY` is never in a backup.** Otherwise one stolen file would be enough to make your login codes. Keep the key separately, in your password manager. If you restore a backup on a new computer without the old key, app codes do not work. Follow the steps under `ENCRYPTION_KEY` above.

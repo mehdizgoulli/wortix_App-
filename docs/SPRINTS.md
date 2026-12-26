@@ -54,8 +54,8 @@ Runs only on the owner's computer.
 - [x] SEC: rate limit and slow-down on login, same error for wrong email and wrong password
 - [x] SEC: security headers, CSP
 - [x] FE: login page and protected app shell
-- [ ] OPS: one simple command to back up the local database and one to restore it, tested once
-- [ ] QA: tests for access without login, expired session, revoked session, CSRF
+- [x] OPS: one simple command to back up the local database and one to restore it, tested once
+- [x] QA: tests for access without login, expired session, revoked session, CSRF
 
 **Done when:** the owner can log in on their own computer, every other route except the health checks returns 401 without a session, and a local backup was restored once with all data.
 
