@@ -6,6 +6,7 @@ export class ProblemError extends Error {
     readonly status: number,
     readonly code: string,
     title: string,
+    readonly headers: Readonly<Record<string, string>> = {},
   ) {
     super(title);
   }

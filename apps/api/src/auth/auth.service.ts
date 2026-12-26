@@ -4,6 +4,7 @@ import type { LoginRequest } from '@wortix/contracts';
 import { ProblemError } from '../common/problem-error.js';
 import { AuthRepository, type StoredSession } from './auth.repository.js';
 import { isSessionExpired, shouldTouchSession } from './domain/session-lifetime.js';
+import { LoginThrottleService } from './login-throttle.service.js';
 import { hashPassword, verifyPassword } from './password-hash.js';
 import { SecondFactorService } from './second-factor.service.js';
 import { createSessionToken, hashSessionToken } from './session-token.js';
@@ -16,10 +17,14 @@ export class AuthService {
   constructor(
     private readonly repository: AuthRepository,
     private readonly secondFactor: SecondFactorService,
+    private readonly throttle: LoginThrottleService,
   ) {}
 
   /** Returns the token for the cookie. It is not stored anywhere else. */
-  async login({ email, password, code }: LoginRequest): Promise<string> {
+  async login({ email, password, code }: LoginRequest, address: string): Promise<string> {
+    const source = { email, address };
+    await this.throttle.assertAllowed(source);
+
     const user = await this.repository.findLoginUser(email);
     const isPasswordRight = await verifyPassword(
       password,
@@ -28,6 +33,7 @@ export class AuthService {
     // The code is used up only with the right password, so nobody else can waste it.
     const isLoginRight = user && isPasswordRight && (await this.secondFactor.consume(user, code));
     if (!isLoginRight) throw new ProblemError(401, 'LOGIN_FAILED', 'Login failed');
+    await this.throttle.forget(source);
 
     const token = createSessionToken();
     await this.repository.createSession(user.id, hashSessionToken(token), new Date());

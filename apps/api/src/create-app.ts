@@ -25,6 +25,8 @@ export async function createApp(
   );
   app.useLogger(app.get(Logger));
   app.disable('x-powered-by');
+  // Only a proxy on this computer may say who the client is. Other senders cannot fake it.
+  app.set('trust proxy', 'loopback');
   app.setGlobalPrefix('api/v1', { exclude: ['health/live', 'health/ready'] });
   app.useGlobalFilters(new ProblemDetailsFilter());
   app.enableShutdownHooks();

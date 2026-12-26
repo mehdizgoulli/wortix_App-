@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, Post, Res } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Ip, Post, Res } from '@nestjs/common';
 import {
   currentUserSchema,
   loginRequestSchema,
@@ -22,9 +22,10 @@ export class AuthController {
   @HttpCode(204)
   async login(
     @Body(new ZodValidationPipe(loginRequestSchema)) credentials: LoginRequest,
+    @Ip() address: string,
     @Res({ passthrough: true }) response: Response,
   ): Promise<void> {
-    setSessionCookie(response, await this.auth.login(credentials));
+    setSessionCookie(response, await this.auth.login(credentials, address));
   }
 
   @Get('me')
