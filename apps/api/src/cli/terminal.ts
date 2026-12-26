@@ -17,6 +17,13 @@ export async function confirm(terminal: Terminal, question: string): Promise<boo
   return (await terminal.ask(`${question} Type "yes" to continue: `)).trim() === 'yes';
 }
 
+const silentOutput = () =>
+  new Writable({
+    write: (_chunk, _encoding, done) => {
+      done();
+    },
+  });
+
 /** Needs a real terminal, so a password never comes from a pipe, a file or shell history. */
 export function openTerminal(): Terminal {
   if (!process.stdin.isTTY || !process.stdout.isTTY) {
@@ -24,14 +31,10 @@ export function openTerminal(): Terminal {
   }
 
   const prompt = async (question: string, isSecret: boolean): Promise<string> => {
-    process.stdout.write(question);
-    const output = new Writable({
-      write: (chunk: Buffer, _encoding, done) => {
-        if (!isSecret) process.stdout.write(chunk);
-        done();
-      },
-    });
+    const output = isSecret ? silentOutput() : process.stdout;
     const reader = createInterface({ input: process.stdin, output, terminal: true });
+    // Only after the reader has started, because from then on the terminal shows no typed letters.
+    if (isSecret) process.stdout.write(question);
     const cancelled = new Promise<never>((_resolve, reject) => {
       reader.once('SIGINT', () => {
         reject(new CancelledError('Cancelled.'));
@@ -41,7 +44,7 @@ export function openTerminal(): Terminal {
       });
     });
     try {
-      return await Promise.race([reader.question(''), cancelled]);
+      return await Promise.race([reader.question(question), cancelled]);
     } finally {
       reader.close();
       if (isSecret) process.stdout.write('\n');

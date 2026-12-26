@@ -1,6 +1,7 @@
 import { emailSchema } from '@wortix/contracts';
 import type { OwnerRepository } from '../auth/owner.repository.js';
 import { chooseCredentials, type CredentialOptions } from './choose-credentials.js';
+import { setupStep } from './setup-step.js';
 import { CancelledError, type Terminal } from './terminal.js';
 
 export async function createOwner(
@@ -21,7 +22,7 @@ export async function createOwner(
 
 async function askEmail(terminal: Terminal): Promise<string> {
   for (;;) {
-    const email = emailSchema.safeParse(await terminal.ask('Email: '));
+    const email = emailSchema.safeParse(await terminal.ask(setupStep(1, 'Email: ')));
     if (email.success) return email.data;
     terminal.print('This is not a valid email address.');
   }
