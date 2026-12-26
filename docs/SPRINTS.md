@@ -6,8 +6,8 @@ Roles: **BE** backend, **FE** frontend, **QA** quality, **OPS** devops, **SEC** 
 
 | Sprint | Result                              | Status      |
 | ------ | ----------------------------------- | ----------- |
-| 0      | Repo, tooling and CI work           | in progress |
-| 1      | Secure login, on my computer        | todo        |
+| 0      | Repo, tooling and CI work           | done        |
+| 1      | Secure login, on my computer        | in progress |
 | 2      | Words and articles usable every day | todo        |
 | 3      | Go online                           | todo        |
 | 4      | Grammar A1 and A2 with exercises    | todo        |
