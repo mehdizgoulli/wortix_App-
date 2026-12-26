@@ -45,6 +45,7 @@ describe('auth', () => {
   });
 
   beforeEach(async () => {
+    await database.loginThrottle.deleteMany();
     await database.user.deleteMany();
     await database.user.create({
       data: {
@@ -273,6 +274,76 @@ describe('auth', () => {
     const response = await fetch(`${baseUrl}/api/v1/auth/logout`, { method: 'POST' });
 
     await expectProblem(response, 403, 'WRONG_ORIGIN');
+  });
+
+  describe('login limits', () => {
+    const wrong = { password: 'falsches Passwort' };
+    const from = (address: string) => ({ 'x-forwarded-for': address });
+
+    it('stops the sixth attempt for an account, even with the right password', async () => {
+      for (let attempt = 1; attempt <= 5; attempt++) {
+        const response = await login(wrong, from(`198.51.100.${String(attempt)}`));
+        await expectProblem(response, 401, 'LOGIN_FAILED');
+      }
+
+      const blocked = await login({}, from('198.51.100.6'));
+
+      expect(blocked.headers.get('retry-after')).toMatch(/^(30|29|28)$/);
+      await expectProblem(blocked, 429, 'TOO_MANY_LOGINS');
+    });
+
+    it('treats an unknown email the same way', async () => {
+      const unknown = { email: 'andere@example.org' };
+      for (let attempt = 1; attempt <= 5; attempt++) await login(unknown);
+
+      await expectProblem(await login(unknown), 429, 'TOO_MANY_LOGINS');
+    });
+
+    it('stops one address that tries many accounts, also with a faked first address', async () => {
+      const attempt = (number: number) =>
+        login(
+          { email: `konto${String(number)}@example.org` },
+          from(`203.0.113.${String(number)}, 198.51.100.1`),
+        );
+      const first = await Promise.all(Array.from({ length: 20 }, (_, index) => attempt(index)));
+      expect(new Set(first.map(({ status }) => status))).toEqual(new Set([401]));
+
+      await expectProblem(await attempt(21), 429, 'TOO_MANY_LOGINS');
+      expect((await login({}, from('198.51.100.2'))).status).toBe(204);
+    });
+
+    it('does not let attempts at the same moment slip through', async () => {
+      const responses = await Promise.all(Array.from({ length: 12 }, () => login(wrong)));
+
+      const statuses = responses.map(({ status }) => status);
+      expect(statuses.filter((status) => status === 401)).toHaveLength(5);
+      expect(statuses.filter((status) => status === 429)).toHaveLength(7);
+    });
+
+    it('opens again after the wait and then waits longer', async () => {
+      for (let attempt = 1; attempt <= 5; attempt++) await login(wrong);
+      await database.loginThrottle.updateMany({ data: { blockedUntil: new Date() } });
+
+      await expectProblem(await login(wrong), 401, 'LOGIN_FAILED');
+      const blocked = await login(wrong);
+
+      expect(Number(blocked.headers.get('retry-after'))).toBeGreaterThan(30);
+      expect(blocked.status).toBe(429);
+    });
+
+    it('forgets the failures after a login', async () => {
+      for (let attempt = 1; attempt <= 4; attempt++) await login(wrong);
+
+      expect((await login()).status).toBe(204);
+      expect(await database.loginThrottle.count()).toBe(0);
+    });
+
+    it('does not end a session that is already open', async () => {
+      const cookie = await loginCookie();
+      for (let attempt = 1; attempt <= 6; attempt++) await login(wrong);
+
+      expect((await me(cookie)).status).toBe(200);
+    });
   });
 
   it.each([

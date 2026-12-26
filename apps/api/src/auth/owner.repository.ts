@@ -21,12 +21,12 @@ export class OwnerRepository {
     });
   }
 
-  /** Also ends every session and removes the old recovery codes. */
+  /** Also ends every session, the old recovery codes and a login block. */
   async replaceCredentials(
     id: string,
     { recoveryCodeHashes, ...user }: Credentials,
   ): Promise<void> {
-    await this.database.user.update({
+    const updateUser = this.database.user.update({
       where: { id },
       data: {
         ...user,
@@ -34,6 +34,7 @@ export class OwnerRepository {
         recoveryCodes: { deleteMany: {}, create: toRows(recoveryCodeHashes) },
       },
     });
+    await this.database.$transaction([updateUser, this.database.loginThrottle.deleteMany()]);
   }
 }
 

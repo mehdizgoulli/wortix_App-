@@ -13,6 +13,8 @@ Both ask every question themselves. A password is never part of the command, so 
 
 **Lost your phone?** Log in with a recovery code instead of the app code. Each one works once. Then run `pnpm owner:reset` to connect the new phone. If the recovery codes are gone too, `pnpm owner:reset` alone is enough. It ends all sessions and keeps the learning data.
 
+**Too many wrong logins?** Wait, at most 15 minutes. `pnpm owner:reset` also removes the block.
+
 ## ENCRYPTION_KEY
 
 It is in `.env` and protects the TOTP secret in the database. Create it once:

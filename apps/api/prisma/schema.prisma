@@ -41,3 +41,11 @@ model RecoveryCode {
 
   @@unique([userId, codeHash])
 }
+
+/// Counts login attempts per address and per account. The key is a hash.
+model LoginThrottle {
+  key           String    @id
+  attempts      Int
+  lastAttemptAt DateTime  @db.Timestamptz(3)
+  blockedUntil  DateTime? @db.Timestamptz(3)
+}

@@ -121,12 +121,15 @@ describe('owner commands', () => {
   });
 
   describe('owner:reset', () => {
-    it('replaces password, app key and recovery codes and ends all sessions', async () => {
+    it('replaces everything needed to log in and ends sessions and login blocks', async () => {
       await createDefaultOwner();
       const before = await findOwner();
       const now = new Date();
       await database.session.create({
         data: { userId: before.id, tokenHash: 'hash', createdAt: now, lastSeenAt: now },
+      });
+      await database.loginThrottle.create({
+        data: { key: 'account:hash', attempts: 9, lastAttemptAt: now },
       });
       const terminal = fakeTerminal('yes', NEW_PASSWORD, NEW_PASSWORD, typeAppCode, 'yes');
 
@@ -135,6 +138,7 @@ describe('owner commands', () => {
       const after = await findOwner();
       expect(after).toMatchObject({ id: before.id, email: EMAIL, sessions: [] });
       expect(await verifyPassword(NEW_PASSWORD, after.passwordHash)).toBe(true);
+      expect(await database.loginThrottle.count()).toBe(0);
       expect(after.totpSecretEncrypted).not.toBe(before.totpSecretEncrypted);
       expect(after.recoveryCodes.map((row) => row.codeHash).sort()).toEqual(
         readRecoveryCodes(terminal.shown).map(hashRecoveryCode).sort(),
