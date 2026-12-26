@@ -4,17 +4,17 @@ Each sprint ends with something that works, is tested and is deployed. Start a s
 
 Roles: **BE** backend, **FE** frontend, **QA** quality, **OPS** devops, **SEC** security, **DID** German content.
 
-| Sprint | Result | Status |
-|---|---|---|
-| 0 | Repo, tooling and CI work | todo |
-| 1 | Secure login, live on the server | todo |
-| 2 | Words and articles usable every day | todo |
-| 3 | Grammar A1 and A2 with exercises | todo |
-| 4 | Writing with correction | todo |
-| 5 | Daily plan and dashboard | todo |
-| 6 | Reading and listening | todo |
-| 7 | Grammar B1 and B2, speaking | todo |
-| 8 | C1 and C2, hardening | todo |
+| Sprint | Result                              | Status      |
+| ------ | ----------------------------------- | ----------- |
+| 0      | Repo, tooling and CI work           | in progress |
+| 1      | Secure login, live on the server    | todo        |
+| 2      | Words and articles usable every day | todo        |
+| 3      | Grammar A1 and A2 with exercises    | todo        |
+| 4      | Writing with correction             | todo        |
+| 5      | Daily plan and dashboard            | todo        |
+| 6      | Reading and listening               | todo        |
+| 7      | Grammar B1 and B2, speaking         | todo        |
+| 8      | C1 and C2, hardening                | todo        |
 
 The app is useful from the end of Sprint 2. Start using it then.
 
@@ -22,13 +22,21 @@ The app is useful from the end of Sprint 2. Start using it then.
 
 ## Sprint 0: Foundation
 
-- [ ] OPS: pnpm and Turborepo monorepo with `apps/web`, `apps/api`, `packages/contracts`, `packages/config`
-- [ ] OPS: Postgres through Docker Compose, `.env.example`, startup fails with a clear message if a variable is missing
-- [ ] BE: NestJS app with health endpoints, Zod pipe, problem-details filter, structured logs
-- [ ] FE: Next.js app with German layout, design tokens, light and dark mode
-- [ ] QA: Vitest, Testcontainers and Playwright, with one real test each
-- [ ] OPS: CI with format, lint, typecheck, tests, build and secret scan
-- [ ] OPS: `main` protected, dependency updates automated
+One branch and one pull request per story, in this order:
+
+- [x] 1. OPS: pnpm and Turborepo monorepo with `packages/contracts` and `packages/config`, Node pinned through pnpm, git history scanned with gitleaks
+- [ ] 2. OPS: basic CI with install, format, lint, typecheck, unit tests and gitleaks. `main` protected as soon as it is green: pull request required, 0 approvals, also for admins.
+- [ ] 3. OPS: Postgres on port 5433 through Docker Compose, `.env.example`, startup fails with a clear message if a variable is missing
+- [ ] 4. BE: `apps/api`: NestJS app with health endpoints, Zod pipe, problem-details filter, structured logs, integration test with Testcontainers
+- [ ] 5. FE: `apps/web`: Next.js app with German layout, design tokens, light and dark mode
+- [ ] 6. QA: Playwright and axe with one real test
+- [ ] 7. OPS: what CI still misses: build, migration check, `pnpm audit`, Semgrep. Dependency updates automated.
+
+Stories 3 to 6 each add their own tests to CI, and each new job becomes a required check.
+
+- `ENCRYPTION_KEY` becomes a required variable in Sprint 1, the OpenAI variables in Sprint 2.
+- `pnpm db:seed` has nothing to seed until Sprint 2.
+- The image scan with Trivy starts in Sprint 1, with the first Docker images.
 
 **Done when:** a new clone runs with the commands in `CLAUDE.md`, and a pull request with a failing test cannot be merged.
 
