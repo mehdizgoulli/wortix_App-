@@ -79,6 +79,7 @@ docker compose -f infra/compose.dev.yml up -d   # Postgres on localhost:5433
 pnpm db:migrate        # apply migrations
 pnpm db:seed           # lexicon + grammar curriculum
 pnpm owner:create      # your account, first time only; you type the password
+pnpm owner:reset       # new password and new authenticator key, e.g. after losing the phone
 pnpm dev               # web :3000, api :4000
 pnpm check             # format, lint, typecheck, unit tests
 pnpm test:integration

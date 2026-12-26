@@ -1,18 +1,40 @@
 import type { DatabaseService } from '../core/database.service.js';
 
-export interface NewOwner {
-  email: string;
+/** Everything that is needed to log in. Always replaced as a whole. */
+export interface Credentials {
   passwordHash: string;
+  totpSecretEncrypted: string;
+  totpLastUsedStep: number;
+  recoveryCodeHashes: string[];
 }
 
 export class OwnerRepository {
   constructor(private readonly database: DatabaseService) {}
 
-  async exists(): Promise<boolean> {
-    return (await this.database.user.count()) > 0;
+  find(): Promise<{ id: string; email: string } | null> {
+    return this.database.user.findFirst({ select: { id: true, email: true } });
   }
 
-  async create(owner: NewOwner): Promise<void> {
-    await this.database.user.create({ data: owner });
+  async create(email: string, { recoveryCodeHashes, ...user }: Credentials): Promise<void> {
+    await this.database.user.create({
+      data: { email, ...user, recoveryCodes: { create: toRows(recoveryCodeHashes) } },
+    });
+  }
+
+  /** Also ends every session and removes the old recovery codes. */
+  async replaceCredentials(
+    id: string,
+    { recoveryCodeHashes, ...user }: Credentials,
+  ): Promise<void> {
+    await this.database.user.update({
+      where: { id },
+      data: {
+        ...user,
+        sessions: { deleteMany: {} },
+        recoveryCodes: { deleteMany: {}, create: toRows(recoveryCodeHashes) },
+      },
+    });
   }
 }
+
+const toRows = (hashes: string[]) => hashes.map((codeHash) => ({ codeHash }));

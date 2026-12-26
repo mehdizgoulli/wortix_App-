@@ -46,7 +46,8 @@ writing/
 
 All ids are UUIDs, all times are `timestamptz` in UTC. Learner tables have `userId`.
 
-- `User`: email, passwordHash, totpSecretEncrypted, settings
+- `User`: email, passwordHash, totpSecretEncrypted, totpLastUsedStep, settings
+- `RecoveryCode`: codeHash. Using a code deletes the row.
 - `Session`: tokenHash, createdAt, lastSeenAt. Logging out deletes the row, so it ends at once.
 - `LexiconEntry`: lemma, partOfSpeech, gender, plural, forms, level, source, status
 - `UserWord`: lexiconEntryId, topic, step, ownSentence

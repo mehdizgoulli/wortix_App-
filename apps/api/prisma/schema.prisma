@@ -8,12 +8,16 @@ datasource db {
 }
 
 model User {
-  id           String   @id @default(uuid(7)) @db.Uuid
-  email        String   @unique
-  passwordHash String
-  createdAt    DateTime @default(now()) @db.Timestamptz(3)
-  updatedAt    DateTime @updatedAt @db.Timestamptz(3)
-  sessions     Session[]
+  id                  String         @id @default(uuid(7)) @db.Uuid
+  email               String         @unique
+  passwordHash        String
+  totpSecretEncrypted String?
+  /// Codes from this 30-second step or earlier are used up.
+  totpLastUsedStep    Int?
+  createdAt           DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt           DateTime       @updatedAt @db.Timestamptz(3)
+  sessions            Session[]
+  recoveryCodes       RecoveryCode[]
 }
 
 /// The token itself is only in the cookie. Logging out deletes the row.
@@ -26,4 +30,14 @@ model Session {
   lastSeenAt DateTime @db.Timestamptz(3)
 
   @@index([userId])
+}
+
+/// Using a code deletes its row.
+model RecoveryCode {
+  id       String @id @default(uuid(7)) @db.Uuid
+  userId   String @db.Uuid
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  codeHash String
+
+  @@unique([userId, codeHash])
 }

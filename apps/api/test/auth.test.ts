@@ -2,14 +2,19 @@ import type { NestExpressApplication } from '@nestjs/platform-express';
 import { currentUserSchema, problemDetailsSchema } from '@wortix/contracts';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { z } from 'zod';
+import { totpCode, totpStep } from '../src/auth/domain/totp.js';
 import { hashPassword } from '../src/auth/password-hash.js';
+import { hashRecoveryCode } from '../src/auth/recovery-codes.js';
+import { createTotpSecret, encryptTotpSecret } from '../src/auth/totp-secret.js';
 import { DatabaseService } from '../src/core/database.service.js';
 import { createApp } from '../src/create-app.js';
 import { startMigratedDatabase } from './prisma-cli.js';
-import { TEST_ORIGIN, testEnv } from './test-env.js';
+import { TEST_ENCRYPTION_KEY, TEST_ORIGIN, testEnv } from './test-env.js';
 
 const EMAIL = 'lernende@example.org';
 const PASSWORD = 'grüner Apfelbaum 7';
+const RECOVERY_CODE = 'ABCD-EFGH-IJKL-MNOP';
+const TOTP_SECRET = createTotpSecret();
 const DAY_MS = 86_400_000;
 
 const PUBLIC_ROUTES = ['GET /health/live', 'GET /health/ready', 'POST /api/v1/auth/login'];
@@ -41,7 +46,14 @@ describe('auth', () => {
 
   beforeEach(async () => {
     await database.user.deleteMany();
-    await database.user.create({ data: { email: EMAIL, passwordHash } });
+    await database.user.create({
+      data: {
+        email: EMAIL,
+        passwordHash,
+        totpSecretEncrypted: encryptTotpSecret(TOTP_SECRET, TEST_ENCRYPTION_KEY),
+        recoveryCodes: { create: { codeHash: hashRecoveryCode(RECOVERY_CODE) } },
+      },
+    });
   });
 
   afterAll(async () => {
@@ -56,14 +68,19 @@ describe('auth', () => {
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     });
 
+  const appCode = (stepOffset = 0) => totpCode(TOTP_SECRET, totpStep(new Date()) + stepOffset);
+
   const login = (credentials: object = {}, headers: Record<string, string> = {}) =>
     send('POST', '/api/v1/auth/login', headers, {
       email: EMAIL,
       password: PASSWORD,
+      code: appCode(),
       ...credentials,
     });
 
+  /** Forgets the used code first, so one test can log in twice within 30 seconds. */
   const loginCookie = async () => {
+    await database.user.updateMany({ data: { totpLastUsedStep: null } });
     const cookie = (await login()).headers.getSetCookie()[0]?.split(';')[0];
     if (!cookie) throw new Error('No cookie after login');
     return cookie;
@@ -98,14 +115,75 @@ describe('auth', () => {
     expect(logs).not.toContain(PASSWORD);
   });
 
-  it('gives the same answer for a wrong email and a wrong password', async () => {
-    const wrongEmail = await login({ email: 'andere@example.org' });
-    const wrongPassword = await login({ password: 'falsches Passwort' });
+  it('gives the same answer for a wrong email, password, app code and recovery code', async () => {
+    const answers = await Promise.all(
+      [
+        { email: 'andere@example.org' },
+        { password: 'falsches Passwort' },
+        { code: appCode(-5) },
+        { code: 'AAAA-AAAA-AAAA-AAAA' },
+      ].map(async (wrong) => {
+        const response = await login(wrong);
+        return {
+          status: response.status,
+          cookies: response.headers.getSetCookie(),
+          body: await response.json(),
+        };
+      }),
+    );
 
-    expect(await wrongEmail.clone().json()).toEqual(await wrongPassword.clone().json());
-    await expectProblem(wrongEmail, 401, 'LOGIN_FAILED');
-    await expectProblem(wrongPassword, 401, 'LOGIN_FAILED');
-    expect(wrongPassword.headers.getSetCookie()).toEqual([]);
+    const [first] = answers;
+    expect(first).toMatchObject({ status: 401, cookies: [], body: { code: 'LOGIN_FAILED' } });
+    for (const answer of answers) expect(answer).toEqual(first);
+  });
+
+  it('accepts an app code only once, also for two logins at the same moment', async () => {
+    const code = appCode();
+
+    const responses = await Promise.all([login({ code }), login({ code })]);
+
+    expect(responses.map(({ status }) => status).sort()).toEqual([204, 401]);
+    await expectProblem(await login({ code }), 401, 'LOGIN_FAILED');
+  });
+
+  it('refuses an older code after a newer one was used', async () => {
+    expect((await login({ code: appCode() })).status).toBe(204);
+
+    await expectProblem(await login({ code: appCode(-1) }), 401, 'LOGIN_FAILED');
+  });
+
+  it('accepts a recovery code only once, also for two logins at the same moment', async () => {
+    const code = RECOVERY_CODE.toLowerCase();
+
+    const responses = await Promise.all([login({ code }), login({ code })]);
+
+    expect(responses.map(({ status }) => status).sort()).toEqual([204, 401]);
+    expect(await database.recoveryCode.count()).toBe(0);
+  });
+
+  it('does not use up a code when the password is wrong', async () => {
+    const code = appCode();
+    await login({ password: 'falsches Passwort', code });
+    await login({ password: 'falsches Passwort', code: RECOVERY_CODE });
+
+    expect((await login({ code })).status).toBe(204);
+    expect((await login({ code: RECOVERY_CODE })).status).toBe(204);
+  });
+
+  it('never lets an account without a second factor in', async () => {
+    await database.user.updateMany({ data: { totpSecretEncrypted: null } });
+
+    await expectProblem(await login(), 401, 'LOGIN_FAILED');
+  });
+
+  it('still accepts a recovery code after ENCRYPTION_KEY was changed', async () => {
+    const otherKey = Buffer.alloc(32, 'other').toString('base64');
+    const totpSecretEncrypted = encryptTotpSecret(TOTP_SECRET, otherKey);
+    await database.user.updateMany({ data: { totpSecretEncrypted } });
+
+    await expectProblem(await login(), 500, 'INTERNAL_ERROR');
+    expect((await login({ code: RECOVERY_CODE })).status).toBe(204);
+    expect(logs).toContain('Is ENCRYPTION_KEY the right one?');
   });
 
   it('protects every route except login and health', async () => {
@@ -199,6 +277,7 @@ describe('auth', () => {
 
   it.each([
     ['a missing password', { password: undefined }],
+    ['a missing code', { code: undefined }],
     ['a very long password', { password: 'a'.repeat(513) }],
     ['an unknown field', { isAdmin: true }],
   ])('refuses %s', async (_case, credentials) => {

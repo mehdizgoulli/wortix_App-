@@ -24,6 +24,7 @@
     "db:seed": "echo 'Nothing to seed until Sprint 2.'",
     "build:api": "turbo run build --filter=@wortix/api --output-logs=errors-only",
     "owner:create": "pnpm build:api && pnpm -C apps/api owner:create",
+    "owner:reset": "pnpm build:api && pnpm -C apps/api owner:reset",
     "check": "pnpm format:check && turbo run lint typecheck test"
   },
   "prettier": "@wortix/config/prettier",
